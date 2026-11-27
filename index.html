@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>미노쮸라기해윤의 LA 여행기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday travel, warm and family
+   IDEA an LA sunset postcard that unfolds into a day-by-day route card
+   PICTURE sunset band: hills with an observatory dome, downtown towers, palms, a dotted route with four day stops
+   COLOUR white ground, sunset coral fields, deep Pacific blue ink, sun yellow accent
+   TYPE Jua display + Noto Sans KR text
+   LAYOUT title over a full-width sunset band, sticky day chips, one column of days with large hanging times; phone stacks the same */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a26);--ink:light-dark(#0b2f47,#eef4f8);--soft:light-dark(#5a6f7e,#9fb3c2);--coral:#ff5a3c;--coralbg:light-dark(#fff1ec,#2a1a17);--sea:light-dark(#0b3d5c,#7cc4ea);--sun:#ffc93c;--line:light-dark(#e6ebef,#22374a);--card:light-dark(#ffffff,#112434)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit}
+.wrap{max-width:860px;margin:0 auto;padding:0 max(16px,4vw)}
+header{background:var(--coral);color:#fff}
+header .wrap{padding-top:28px;padding-bottom:18px}
+h1{font:400 clamp(32px,7vw,50px)/1.1 "Jua",sans-serif;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.sub{margin:8px 0 0;font-size:16px;opacity:.95}
+.scene{display:block;width:100%;height:clamp(150px,30vw,250px);background:var(--coral)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;font-weight:700;font-size:15px;padding:10px 14px;border-radius:999px;background:var(--coralbg);color:var(--ink);min-height:44px;display:flex;align-items:center}
+nav a:focus-visible,.map:focus-visible,.chk input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+section{padding:28px 0 8px}
+h2{font:400 clamp(26px,5vw,34px)/1.1 "Jua",sans-serif;margin:0 0 4px;color:var(--sea)}
+.dsub{margin:0 0 14px;color:var(--soft);font-size:15px}
+.stop{display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:4px 14px;padding:14px 0;border-top:1px solid var(--line)}
+.t{font:400 19px/1.3 "Jua",sans-serif;color:var(--coral);white-space:nowrap}
+.n{font-weight:700;font-size:17px;line-height:1.4}
+.note{color:var(--soft);font-size:15px;margin-top:2px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.map{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-size:15px;font-weight:500}
+.map:hover{border-color:var(--coral)}
+.map svg{flex:none;width:14px;height:14px;fill:var(--coral)}
+.map.pick{border-color:var(--coral);background:var(--coralbg)}
+.hotel{margin:24px 0 0;padding:16px;border-radius:16px;background:var(--coralbg);display:grid;gap:4px}
+.hotel b{font-size:17px}
+.panel{background:var(--coralbg);margin-top:28px}
+.panel .wrap{padding-top:26px;padding-bottom:26px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}
+.chk input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--coral);flex:none}
+.chk span{font-size:16px}
+.chk small{display:block;color:var(--soft);font-size:14px}
+.chk input:checked+span{text-decoration:line-through;opacity:.6}
+ul.tips{margin:8px 0 0;padding-left:1.1em}
+ul.tips li{margin:6px 0}
+footer{padding:22px 0 36px;color:var(--soft);font-size:13px}
+@media(max-width:600px){.stop{grid-template-columns:3.9em minmax(0,1fr);gap:2px 10px}.t{font-size:17px}}
+@media(prefers-reduced-motion:no-preference){.sunorb{animation:rise 3s ease-out both}@keyframes rise{from{transform:translateY(24px)}to{transform:none}}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>미노쮸라기해윤의 LA 여행기</h1>
+    <p class="sub">2026년 12월 27일(일) ~ 30일(수) · 3박 4일 · 두 살 아기와 함께하는 연말 LA</p>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff5a3c"/><stop offset="1" stop-color="#ffb35c"/></linearGradient>
+      <g id="palm"><path d="M0 0 C3 -40 6 -80 4 -120" stroke="#3a1f2b" stroke-width="5" fill="none"/><path d="M4 -120 q-30 -6 -48 10 q24 -16 48 -6 q-20 -24 -44 -22 q30 2 44 18 q4 -26 -8 -40 q18 12 12 40 q24 -18 46 -12 q-28 0 -42 16 q30 -4 46 12 q-26 -10 -46 -4z" fill="#3a1f2b"/></g>
+    </defs>
+    <rect width="1200" height="250" fill="url(#sky)"/>
+    <circle class="sunorb" cx="820" cy="150" r="62" fill="#ffc93c"/>
+    <path d="M0 175 C150 120 260 110 380 140 C470 160 540 120 620 125 L620 250 L0 250Z" fill="#e2466b" opacity=".55"/>
+    <path d="M250 128 h70 v-10 a35 35 0 0 1 70 0 v10 h70 v18 h-210z" fill="#7a2f48"/>
+    <circle cx="355" cy="104" r="12" fill="#7a2f48"/>
+    <g fill="#6b2540">
+      <rect x="640" y="120" width="34" height="130"/><rect x="680" y="90" width="40" height="160"/><rect x="726" y="132" width="28" height="118"/><rect x="760" y="70" width="46" height="180"/><rect x="812" y="110" width="30" height="140"/><rect x="848" y="140" width="36" height="110"/>
+    </g>
+    <path d="M0 210 C200 190 420 200 620 205 C820 210 1000 192 1200 198 L1200 250 L0 250Z" fill="#3a1f2b"/>
+    <use href="#palm" x="80" y="215"/><use href="#palm" x="120" y="222" transform="scale(1)"/><use href="#palm" x="1010" y="208"/><use href="#palm" x="1080" y="214"/><use href="#palm" x="560" y="212"/>
+    <path d="M150 232 C380 224 520 236 700 230 S1000 222 1110 230" stroke="#ffc93c" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" fill="none"/>
+    <g fill="#ffffff" stroke="#3a1f2b" stroke-width="4"><circle cx="150" cy="232" r="9"/><circle cx="470" cy="229" r="9"/><circle cx="790" cy="229" r="9"/><circle cx="1110" cy="230" r="9"/></g>
+  </svg>
+</header>
+
+<nav aria-label="날짜 바로가기"><div class="wrap">
+  <a href="#day1">27일 일 · 도착</a><a href="#day2">28일 월 · 디즈니랜드</a><a href="#day3">29일 화 · 키즈스페이스·천문대·그로브</a><a href="#day4">30일 수 · 박물관·귀가</a><a href="#todo">예약 체크</a>
+</div></nav>
+
+<main class="wrap">
+  <div class="hotel">
+    <b>숙소: Residence Inn by Marriott Los Angeles L.A. LIVE</b>
+    <span class="note">체크인 오후 4시 · 체크아웃 오전 11시 · 조식 포함 · 발레파킹 하루 $62</span>
+    <div class="opts" id="hotelmap"></div>
+  </div>
+  <div id="days"></div>
+</main>
+
+<div class="panel" id="todo"><div class="wrap">
+  <h2>미리 예약할 것</h2>
+  <p class="dsub">체크하면 이 기기에만 저장돼요.</p>
+  <div id="checks"></div>
+  <h2 style="margin-top:26px">알아두면 좋은 것</h2>
+  <ul class="tips">
+    <li>디즈니 블루이 쇼와 크리스마스 퍼레이드 시간은 당일 디즈니랜드 앱에서 확인하세요.</li>
+    <li>디즈니 개장 시간은 아직 발표 전이에요. 8시 개장을 기준으로 짰어요.</li>
+    <li>더 그로브 인공 눈은 예년 기준 저녁 7시·8시예요. 올해 시간은 홈페이지에서 확인하세요.</li>
+    <li>연말에는 식당 영업시간이 바뀔 수 있어요. 가기 전에 구글 지도로 한 번 확인하세요.</li>
+    <li>겨울에는 애리조나가 캘리포니아보다 1시간 빨라요.</li>
+  </ul>
+</div></div>
+
+<footer><div class="wrap">각 장소 이름을 누르면 구글 지도가 열려요. 2026년 11월 26일 기준으로 정리한 일정이에요.</div></footer>
+
+<script>
+{
+const pin='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=(q,id)=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)+(id?'&query_place_id='+encodeURIComponent(id):'');
+const link=(o,pick)=>`<a class="map${pick?' pick':''}" href="${esc(url(o.q,o.id))}" target="_blank" rel="noopener">${pin}${esc(o.label)}</a>`;
+const P={
+ hotel:{label:'숙소 지도',q:'Residence Inn Los Angeles L.A. LIVE, 901 W Olympic Blvd, Los Angeles'},
+ lalive:{label:'L.A. LIVE',q:'L.A. LIVE, 800 W Olympic Blvd, Los Angeles'},
+ lazydog:{label:'Lazy Dog',q:'Lazy Dog Restaurant & Bar, 800 W Olympic Blvd, Los Angeles',id:'ChIJbdPsJH7HwoAREYhFZQvsQC0'},
+ solagave:{label:'Sol Agave',q:'Sol Agave LA LIVE, 800 W Olympic Blvd, Los Angeles',id:'ChIJ-7gl0h3HwoARk2xsigncEmA'},
+ bulgogi:{label:'Bulgogi Hut (코리아타운)',q:'Bulgogi Hut, 3600 Wilshire Blvd, Los Angeles',id:'ChIJmZeKDIO4woARTwlE3Z86m7I'},
+ disney:{label:'디즈니랜드 파크',q:'Disneyland Park, Anaheim'},
+ peterpan:{label:'피터팬',q:"Peter Pan's Flight, Disneyland Park, Anaheim"},
+ dumbo:{label:'덤보',q:'Dumbo the Flying Elephant, Disneyland Park, Anaheim'},
+ carrousel:{label:'회전목마',q:'King Arthur Carrousel, Disneyland Park, Anaheim'},
+ alice:{label:'앨리스',q:'Alice in Wonderland ride, Disneyland Park, Anaheim'},
+ teacups:{label:'찻잔',q:'Mad Tea Party, Disneyland Park, Anaheim'},
+ smallworld:{label:"it's a small world",q:"it's a small world, Disneyland Park, Anaheim"},
+ toontown:{label:'미키 툰타운',q:"Mickey's Toontown, Disneyland Park, Anaheim"},
+ railway:{label:'Runaway Railway',q:"Mickey & Minnie's Runaway Railway, Disneyland Park, Anaheim"},
+ bluey:{label:'판타지랜드 극장',q:'Fantasyland Theatre, Disneyland Park, Anaheim'},
+ redrose:{label:'Red Rose Taverne',q:'Red Rose Taverne, Disneyland Park, Anaheim'},
+ troubadour:{label:'Troubadour Tavern',q:'Troubadour Tavern, Disneyland Park, Anaheim'},
+ daisy:{label:'Café Daisy',q:'Cafe Daisy, Disneyland Park, Anaheim'},
+ plazainn:{label:'Plaza Inn',q:'Plaza Inn, Disneyland Park, Anaheim'},
+ space:{label:'스페이스 마운틴',q:'Space Mountain, Disneyland Park, Anaheim'},
+ thunder:{label:'빅 썬더 마운틴',q:'Big Thunder Mountain Railroad, Disneyland Park, Anaheim'},
+ matterhorn:{label:'마터호른',q:'Matterhorn Bobsleds, Disneyland Park, Anaheim'},
+ pooh:{label:'곰돌이 푸',q:'The Many Adventures of Winnie the Pooh, Disneyland Park, Anaheim'},
+ jungle:{label:'정글 크루즈',q:'Jungle Cruise, Disneyland Park, Anaheim'},
+ mainst:{label:'메인 스트리트',q:'Main Street U.S.A., Disneyland Park, Anaheim'},
+ storybook:{label:'스토리북 랜드 보트',q:'Storybook Land Canal Boats, Disneyland Park, Anaheim'},
+ casey:{label:'케이시 주니어 기차',q:'Casey Jr. Circus Train, Disneyland Park, Anaheim'},
+ dtf:{label:'딘타이펑',q:'Din Tai Fung, 1547 Disneyland Dr, Anaheim',id:'ChIJR-GualDX3IARbLLiHHNgh1A'},
+ naples:{label:'Naples',q:'Naples Ristorante E Bar, 1550 Disneyland Dr, Anaheim',id:'ChIJLbm_idjX3IAR2G3pGqfrAug'},
+ jazz:{label:'Jazz Kitchen',q:'Jazz Kitchen Coastal Grill and Patio, 1590 Disneyland Dr, Anaheim',id:'ChIJfRi5idjX3IARENv5Sj0d3KM'},
+ blacktap:{label:'Black Tap',q:'Black Tap Craft Burgers & Shakes, 1540 Disneyland Dr, Anaheim',id:'ChIJaSS_Nm3X3IARYWdEYPfnLGA'},
+ kidspace:{label:'키즈스페이스',q:"Kidspace Children's Museum, 480 N Arroyo Blvd, Pasadena"},
+ russells:{label:"Russell's",q:"Russell's, 30 N Fair Oaks Ave, Pasadena",id:'ChIJGQgkdXHDwoAR83l6nRw_cqc'},
+ artlunch:{label:'Art Lunch',q:'Art Lunch, 88 E Colorado Blvd, Pasadena',id:'ChIJMQ6sKOPDwoARZbPxY1vx484'},
+ neighbors:{label:'Neighbors & Friends',q:'Neighbors & Friends Cafe, 88 Union St, Pasadena',id:'ChIJv8JqZADDwoARNVFouGK-hp4'},
+ griffith:{label:'그리피스 천문대',q:'Griffith Observatory, 2800 E Observatory Rd, Los Angeles'},
+ farmers:{label:'파머스 마켓',q:'The Original Farmers Market, 6333 W 3rd St, Los Angeles',id:'ChIJmeuOVTC5woARRgUknn4XqXE'},
+ gotts:{label:"Gott's",q:"Gott's LA Farmers Market, 6333 W 3rd St, Los Angeles",id:'ChIJeb09aGe5woARU5Tt9T5jspc'},
+ marcel:{label:'Monsieur Marcel',q:'Monsieur Marcel, 6333 W 3rd St, Los Angeles',id:'ChIJU4YaWjC5woARPwWF01_gm1Y'},
+ granjero:{label:'El Granjero Cantina',q:'El Granjero Cantina, 6333 W 3rd St, Los Angeles',id:'ChIJ09vsy8C5woARwDvMvBYgILE'},
+ grove:{label:'더 그로브',q:'The Grove, 189 The Grove Dr, Los Angeles'},
+ nhm:{label:'자연사 박물관',q:'Natural History Museum of Los Angeles County, 900 Exposition Blvd, Los Angeles'},
+ csc:{label:'과학센터',q:'California Science Center, 700 Exposition Park Dr, Los Angeles'},
+ philippe:{label:'Philippe The Original',q:'Philippe The Original, 1001 N Alameda St, Los Angeles',id:'ChIJd9NcMVvGwoARpVcjtJfZBQo'},
+ gcm:{label:'그랜드 센트럴 마켓',q:'Grand Central Market, 317 S Broadway, Los Angeles',id:'ChIJ53JDjkvGwoAR2NMG6_1OnUg'},
+ daikokuya:{label:'Daikokuya (라멘)',q:'Daikokuya Little Tokyo, 327 1st St, Los Angeles',id:'ChIJZ_1uw0fGwoARfKCD7TFSP8U'},
+ traxx:{label:'Traxx (유니언 스테이션)',q:'Traxx Restaurant, 800 N Alameda St, Los Angeles',id:'ChIJyUY-akTGwoARL9Tyux-Vpb0'},
+ garcias:{label:"Garcia's",q:"Garcia's Restaurant, 800 W Hobsonway, Blythe, CA",id:'ChIJh_wX8Dc50YARb3zyUqsTrsE'},
+ steaks:{label:'Steaks n Cakes',q:'Steaks n Cakes, 1871 E Hobsonway, Blythe, CA',id:'ChIJl654bCc50YARVbJdez2AhQk'},
+ birria:{label:'Quesa Birria Tacos',q:'Quesa Birria Tacos, 1847 E Hobsonway, Blythe, CA',id:'ChIJPXYlewA50YARcip5LVfUreg'}
+};
+const D=[
+ {id:'day1',title:'12월 27일 (일) · 도착',sub:'긴 운전 끝, 숙소 근처에서 가볍게',stops:[
+  {t:'19:00',n:'숙소 도착 & 체크인',note:'발레파킹 이용',m:['hotel']},
+  {t:'19:30',n:'저녁',note:'둘 다 숙소에서 걸어서 2분. Lazy Dog은 자정까지, Sol Agave는 일요일 밤 10시까지. 한식이 당기면 코리아타운(차로 15분)',m:['lazydog','solagave','bulgogi'],pick:1},
+  {t:'20:30',n:'L.A. LIVE 트리 & 아이스링크 산책',note:'저녁 먹고 숙소 들어가는 길에 잠깐',m:['lalive']}]},
+ {id:'day2',title:'12월 28일 (월) · 디즈니랜드 파크',sub:'판타지랜드와 툰타운 중심, 키 제한 없는 기구 위주',stops:[
+  {t:'6:45',n:'숙소 출발',note:'약 40분. 주차와 보안검사까지 감안해 개장 전 도착',m:['disney']},
+  {t:'8:00',n:'피터팬 → 덤보',note:'개장하자마자 성을 지나 판타지랜드로. 줄이 금방 길어지는 것부터',m:['peterpan','dumbo']},
+  {t:'9:00',n:'회전목마 · 앨리스 · 찻잔',note:'모두 키 제한 없음. 찻잔은 천천히 돌리기',m:['carrousel','alice','teacups']},
+  {t:'9:45',n:"it's a small world 홀리데이",note:'배 타고 크리스마스 인형 나라 한 바퀴',m:['smallworld']},
+  {t:'10:15',n:'툰타운: Runaway Railway · 놀이터 · 산타',note:'산타는 올해 툰타운 트롤리 차고에 있어요',m:['toontown','railway']},
+  {t:'11:30',n:'블루이 쇼',note:'공연 시간은 날마다 바뀌니 앱에서 확인하고 순서 조정',m:['bluey']},
+  {t:'12:15',n:'점심 (파크 안)',note:'디즈니랜드 앱 모바일 주문으로 줄 서기 줄이기',m:['redrose','troubadour','daisy','plazainn'],pick:1},
+  {t:'13:00',n:'유모차 낮잠 + 부부 교대 탑승',note:'Rider Switch로 한 명씩 번갈아 타기 (~15:00)',m:['space','thunder','matterhorn']},
+  {t:'15:00',n:'곰돌이 푸 · 정글 크루즈',note:'낮잠에서 깬 아이와 순한 기구',m:['pooh','jungle']},
+  {t:'오후',n:'크리스마스 퍼레이드',note:'앱에서 시간 확인, 30분 전 메인 스트리트에 자리 잡기',m:['mainst']},
+  {t:'해질녘',n:'스토리북 랜드 보트 · 케이시 주니어 기차',note:'미니어처 동화 마을이 노을과 조명에 예뻐요',m:['storybook','casey']},
+  {t:'18:00',n:'저녁 (다운타운 디즈니)',note:'정문에서 걸어서. 딘타이펑은 앱으로 미리 대기 등록',m:['dtf','naples','jazz','blacktap'],pick:1},
+  {t:'19:30',n:'숙소 복귀',note:'불꽃놀이는 아이 컨디션 보고 선택'}]},
+ {id:'day3',title:'12월 29일 (화) · 키즈스페이스 · 천문대 · 그로브',sub:'오전엔 뛰어놀고, 저녁엔 일몰과 인공 눈',stops:[
+  {t:'9:30',n:'숙소 조식 → 출발',note:'패서디나까지 약 25분'},
+  {t:'10:00',n:'키즈스페이스',note:'10시 개장 · 물놀이, 세발자전거 트랙, 매 둥지 놀이 · 갈아입을 옷 챙기기 (~12:30)',m:['kidspace']},
+  {t:'12:30',n:'점심 (올드 패서디나)',note:"Russell's는 오후 2시, Neighbors는 3시 마감. 키즈스페이스에서 피크닉도 가능",m:['russells','artlunch','neighbors'],pick:1},
+  {t:'13:30',n:'숙소에서 낮잠',note:'돌아오는 차 안에서 잠들어도 OK (~15:00)',m:['hotel']},
+  {t:'15:30',n:'그리피스 천문대',note:'무료 · 할리우드 사인과 LA 전망 · 4시 50분쯤 일몰 · 일몰 무렵 주차 붐빔',m:['griffith']},
+  {t:'18:00',n:'저녁 (파머스 마켓)',note:'더 그로브 바로 옆 시장, 각자 골라 먹기',m:['gotts','marcel','granjero','farmers'],pick:1},
+  {t:'19:00',n:'더 그로브 인공 눈',note:'6시 45분쯤 대형 트리 앞 자리 잡기 · 모자나 후드 챙기기',m:['grove']},
+  {t:'19:30',n:'숙소 복귀'}]},
+ {id:'day4',title:'12월 30일 (수) · 박물관 & 귀가',sub:'공룡과 우주왕복선 보고, 점심 먹고 출발',stops:[
+  {t:'8:30',n:'조식 → 체크아웃',note:'9:30까지 짐 싣고 출발'},
+  {t:'9:45',n:'자연사 박물관 공룡관',note:'숙소에서 10분 · 온라인 예매',m:['nhm']},
+  {t:'11:00',n:'과학센터 엔데버',note:'바로 옆 · 무료 (예약 수수료 $4) · 시간 지정 예약',m:['csc']},
+  {t:'12:00',n:'점심 (다운타운)',note:'모두 I-10 진입로 근처',m:['philippe','gcm','daikokuya','traxx'],pick:1},
+  {t:'13:00',n:'집으로 출발',note:'출발하면 아이는 차에서 낮잠'},
+  {t:'16:30',n:'저녁 (블라이스)',note:'캘리포니아 시간 기준 · Steaks n Cakes는 저녁 7시 마감',m:['garcias','steaks','birria'],pick:1},
+  {t:'20:30',n:'집 도착',note:'애리조나 시간 기준'}]}
+];
+document.getElementById('hotelmap').innerHTML=link(P.hotel);
+document.getElementById('days').innerHTML=D.map(d=>`<section id="${d.id}"><h2>${esc(d.title)}</h2><p class="dsub">${esc(d.sub)}</p>${d.stops.map(s=>`<div class="stop"><div class="t">${esc(s.t)}</div><div><div class="n">${esc(s.n)}</div>${s.note?`<div class="note">${esc(s.note)}</div>`:''}${s.m?`<div class="opts">${s.m.map((k,i)=>link(P[k],s.pick&&i===0)).join('')}</div>`:''}</div></div>`).join('')}</section>`).join('');
+const C=[
+ {id:'c1',t:'디즈니랜드 12/28 표 + 파크 예약',s:'공식 사이트 1-Park 표, 성인 1인 $224 · 사자마자 파크 예약까지'},
+ {id:'c2',t:'키즈스페이스 12/29 오전 10시 입장',s:'성인·1세 이상 1인 $17 · 현금 불가'},
+ {id:'c3',t:'자연사 박물관 12/30 9:45 입장',s:'온라인 예매 권장'},
+ {id:'c4',t:'과학센터 엔데버 12/30 11:00',s:'무료, 예약 수수료 $4'},
+ {id:'c5',t:'딘타이펑 12/28 당일 앱 대기 등록',s:'디즈니에서 나오기 1시간쯤 전에'}
+];
+let saved={};try{saved=JSON.parse(localStorage.getItem('la-trip-checks')||'{}')}catch(e){}
+const box=document.getElementById('checks');
+box.innerHTML=C.map(c=>`<label class="chk"><input type="checkbox" id="${c.id}"${saved[c.id]?' checked':''}><span>${esc(c.t)}<small>${esc(c.s)}</small></span></label>`).join('');
+box.addEventListener('change',e=>{saved[e.target.id]=e.target.checked;try{localStorage.setItem('la-trip-checks',JSON.stringify(saved))}catch(err){}});
+}
+</script>
+</body>
+</html>
