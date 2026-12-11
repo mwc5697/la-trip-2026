@@ -267,7 +267,7 @@ const dir=p=>{const q=p.map(k=>GQ[k]);const o=q[0],d=q[q.length-1],w=q.slice(1,-
 document.getElementById('routes').innerHTML=R.filter(r=>r.path.length>1).map(r=>`<a class="map" href="${esc(dir(r.path))}" target="_blank" rel="noopener" style="border-color:${r.c}">${pin}${esc(r.label)} 경로</a>`).join('');
 let sel='all';
 const fb=document.getElementById('dayfilter');
-const renderBtns=()=>{fb.innerHTML=[{id:'all',label:'전체',c:''},...R].map(r=>`<button type="button" data-d="${r.id}" aria-pressed="${sel===r.id}" style="${r.c?'--dc:'+r.c:''}">${esc(r.label)}</button>`).join('')};
+const renderBtns=()=>{fb.innerHTML=[{id:'all',label:'전체',c:'#0b3d5c'},...R].map(r=>`<button type="button" data-d="${r.id}" aria-pressed="${sel===r.id}" style="${r.c?'--dc:'+r.c:''}">${esc(r.label)}</button>`).join('')};
 fb.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;sel=b.dataset.d;renderBtns();draw()});
 const svg=document.getElementById('tripmap');
 const draw=()=>{
@@ -291,7 +291,7 @@ const draw=()=>{
  const used=new Set(R.filter(r=>sel==='all'||sel===r.id).flatMap(r=>r.path));
  for(const key in ST){
   const s=ST[key],[x,y]=P2(key),on=used.has(key);
-  g+=`<circle cx="${x}" cy="${y}" r="${key==='hotel'?9:7}" fill="${key==='hotel'?'#0b3d5c':'#fff'}" stroke="#0b3d5c" stroke-width="3" opacity="${on?1:.35}"/>`;
+  g+=`<circle cx="${x}" cy="${y}" r="${key==='hotel'?9:7}" fill="${key==='hotel'?'var(--sea)':'var(--card)'}" stroke="var(--sea)" stroke-width="3" opacity="${on?1:.35}"/>`;
   g+=`<text x="${x+s.dx}" y="${y+s.dy}" text-anchor="${s.a}" opacity="${on?1:.35}">${esc(narrow?s.s:s.n)}</text>`;
  }
  g+=`<text x="${W-12}" y="${H-12}" text-anchor="end" style="font-size:12px;font-weight:400">북쪽 ↑ · 약식 지도</text>`;
