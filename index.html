@@ -99,7 +99,7 @@ footer{padding:22px 0 36px;color:var(--soft);font-size:13px}
 </header>
 
 <nav aria-label="날짜 바로가기"><div class="wrap">
-  <a href="#map">전체 지도</a><a href="#day1">27일 일 · 도착</a><a href="#day2">28일 월 · 디즈니랜드</a><a href="#day3">29일 화 · 키즈스페이스·미라클 마일·그로브</a><a href="#day4">30일 수 · 박물관·귀가</a><a href="#todo">예약 체크</a>
+  <a href="#map">전체 지도</a><a href="#day1">27일 일 · 도착</a><a href="#day2">28일 월 · 디즈니랜드</a><a href="#day3">29일 화 · 키즈스페이스·미라클 마일·그로브</a><a href="#day4">30일 수 · 과학센터·귀가</a><a href="#todo">예약 체크</a>
 </div></nav>
 
 <main class="wrap">
@@ -130,7 +130,6 @@ footer{padding:22px 0 36px;color:var(--soft);font-size:13px}
     <li>더 그로브 인공 눈은 올해 기사엔 저녁 6시·8시, 홈페이지엔 7시·8시로 나와 있어요. 5시 45분까지 가면 어느 쪽이든 볼 수 있어요.</li>
     <li>디즈니 산타는 12월 24일까지만 나와요. 28일엔 같은 자리에서 산타 구피를 만나요.</li>
     <li>그로브 산타 사진도 12월 24일까지예요.</li>
-    <li>자연사 박물관 공룡 인형극(Dinosaur Encounters)은 주말 위주라 30일(수)엔 없을 수 있어요.</li>
     <li>연말에는 식당 영업시간이 바뀔 수 있어요. 가기 전에 구글 지도로 한 번 확인하세요.</li>
     <li>겨울에는 애리조나가 캘리포니아보다 1시간 빨라요.</li>
   </ul>
@@ -188,7 +187,6 @@ const P={
  marcel:{label:'Monsieur Marcel',q:'Monsieur Marcel, 6333 W 3rd St, Los Angeles',id:'ChIJU4YaWjC5woARPwWF01_gm1Y'},
  granjero:{label:'El Granjero Cantina',q:'El Granjero Cantina, 6333 W 3rd St, Los Angeles',id:'ChIJ09vsy8C5woARwDvMvBYgILE'},
  grove:{label:'더 그로브',q:'The Grove, 189 The Grove Dr, Los Angeles'},
- nhm:{label:'자연사 박물관',q:'Natural History Museum of Los Angeles County, 900 Exposition Blvd, Los Angeles'},
  csc:{label:'과학센터',q:'California Science Center, 700 Exposition Park Dr, Los Angeles'},
  philippe:{label:'Philippe The Original',q:'Philippe The Original, 1001 N Alameda St, Los Angeles',id:'ChIJd9NcMVvGwoARpVcjtJfZBQo'},
  gcm:{label:'그랜드 센트럴 마켓',q:'Grand Central Market, 317 S Broadway, Los Angeles',id:'ChIJ53JDjkvGwoAR2NMG6_1OnUg'},
@@ -229,10 +227,10 @@ const D=[
   {t:'18:00',n:'더 그로브 인공 눈',note:'무료 · 6시 공연이 없으면 7시나 8시에 봐요 · 모자나 후드 챙기기',m:['grove']},
   {t:'18:20',n:'저녁 (파머스 마켓)',note:'그로브 바로 옆 시장, 각자 골라 먹기 · 시장 가게에서 주차 확인 받으면 90분 무료',m:['gotts','marcel','granjero','farmers'],pick:1},
   {t:'19:30',n:'숙소 복귀'}]},
- {id:'day4',title:'12월 30일 (수) · 박물관 & 귀가',sub:'공룡과 우주왕복선 보고, 점심 먹고 출발',stops:[
+ {id:'day4',title:'12월 30일 (수) · 과학센터 & 귀가',sub:'우주왕복선 보고, 점심 먹고 출발',stops:[
   {t:'8:30',n:'조식 → 체크아웃',note:'9:30까지 짐 싣고 출발'},
-  {t:'9:45',n:'자연사 박물관 공룡관',note:'숙소에서 10분 · 온라인 예매',m:['nhm']},
-  {t:'11:00',n:'과학센터 엔데버',note:'바로 옆 · 무료 (예약 수수료 $4) · 시간 지정 예약',m:['csc']},
+  {t:'10:00',n:'과학센터 엔데버',note:'숙소에서 10분 · 10시 개장 · 입장 무료, 엔데버만 1인 예약 수수료 $4 · 시간 지정 예약',m:['csc']},
+  {t:'10:45',n:'과학센터 디스커버리 룸 · 터치 탱크',note:'7세 이하 놀이방(3세 이하 전용 공간 있음) · 불가사리, 성게 만져보기 (~11:45)',m:['csc']},
   {t:'12:00',n:'점심 (다운타운)',note:'모두 I-10 진입로 근처',m:['philippe','gcm','daikokuya','traxx'],pick:1},
   {t:'13:00',n:'집으로 출발',note:'출발하면 아이는 차에서 낮잠'},
   {t:'16:30',n:'저녁 (블라이스)',note:'캘리포니아 시간 기준 · Steaks n Cakes는 저녁 7시 마감',m:['garcias','steaks','birria'],pick:1},
@@ -245,8 +243,7 @@ document.getElementById('days').innerHTML=D.map(d=>`<section id="${d.id}"><h2>${
 const C=[
  {id:'c1',t:'디즈니랜드 12/28 표 + 파크 예약',s:'공식 사이트 1-Park 표, 성인 1인 $224 · 사자마자 파크 예약까지'},
  {id:'c2',t:'키즈스페이스 12/29 오전 10시 입장',s:'성인·1세 이상 1인 $17 · 현금 불가'},
- {id:'c3',t:'자연사 박물관 12/30 9:45 입장',s:'온라인 예매 권장'},
- {id:'c4',t:'과학센터 엔데버 12/30 11:00',s:'무료, 예약 수수료 $4'},
+ {id:'c4',t:'과학센터 엔데버 12/30 10:00',s:'입장 무료, 1인 예약 수수료 $4'},
  {id:'c5',t:'딘타이펑 12/28 당일 앱 대기 등록',s:'디즈니에서 나오기 1시간쯤 전에'}
 ];
 let saved={};try{saved=JSON.parse(localStorage.getItem('la-trip-checks')||'{}')}catch(e){}
@@ -259,16 +256,16 @@ const ST={
  disney:{n:'디즈니랜드',s:'디즈니',lat:33.811,lon:-117.921,a:'end',dx:-12,dy:5},
  kid:{n:'키즈스페이스·올드 패서디나',s:'키즈스페이스',lat:34.1515,lon:-118.159,a:'end',dx:-12,dy:-8},
  grove:{n:'미라클 마일·그로브',s:'그로브',lat:34.072,lon:-118.359,a:'middle',dx:0,dy:26},
- museum:{n:'자연사 박물관·과학센터',s:'박물관',lat:34.0165,lon:-118.287,a:'end',dx:-12,dy:6},
+ museum:{n:'과학센터',s:'과학센터',lat:34.0165,lon:-118.287,a:'end',dx:-12,dy:6},
  philippe:{n:'Philippe',s:'Philippe',lat:34.0597,lon:-118.2371,a:'start',dx:12,dy:-6}
 };
 const R=[
  {id:'d1',label:'27일 도착',c:'#d99a00',path:['hotel']},
  {id:'d2',label:'28일 디즈니',c:'#ff5a3c',path:['hotel','disney','hotel']},
  {id:'d3',label:'29일 키즈스페이스·미라클 마일·그로브',c:'#1f7ab8',path:['hotel','kid','hotel','grove','hotel']},
- {id:'d4',label:'30일 박물관·귀가',c:'#2a9d6f',path:['hotel','museum','philippe','EAST']}
+ {id:'d4',label:'30일 과학센터·귀가',c:'#2a9d6f',path:['hotel','museum','philippe','EAST']}
 ];
-const GQ={hotel:'Residence Inn Los Angeles L.A. LIVE',disney:'Disneyland Park, Anaheim',kid:"Kidspace Children's Museum, Pasadena",grove:'The Grove, Los Angeles',museum:'Natural History Museum of Los Angeles County',philippe:'Philippe The Original, Los Angeles',EAST:'Blythe, CA'};
+const GQ={hotel:'Residence Inn Los Angeles L.A. LIVE',disney:'Disneyland Park, Anaheim',kid:"Kidspace Children's Museum, Pasadena",grove:'The Grove, Los Angeles',museum:'California Science Center, Los Angeles',philippe:'Philippe The Original, Los Angeles',EAST:'Blythe, CA'};
 const dir=p=>{const q=p.map(k=>GQ[k]);const o=q[0],d=q[q.length-1],w=q.slice(1,-1);return 'https://www.google.com/maps/dir/?api=1&travelmode=driving&origin='+encodeURIComponent(o)+'&destination='+encodeURIComponent(d)+(w.length?'&waypoints='+encodeURIComponent(w.join('|')):'')};
 document.getElementById('routes').innerHTML=R.filter(r=>r.path.length>1).map(r=>`<a class="map" href="${esc(dir(r.path))}" target="_blank" rel="noopener" style="border-color:${r.c}">${pin}${esc(r.label)} 경로</a>`).join('');
 let sel='all';
