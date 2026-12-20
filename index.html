@@ -210,7 +210,7 @@ const D=[
   {t:'9:00',n:'숙소 출발',note:'연말이라 약 50분 · 주차는 디즈니 공식($40) 또는 하버 쪽 SpotHero 주차장',m:['disney']},
   {t:'10:00',n:'입장 → 회전목마 · 찻잔',note:'성 바로 뒤라 정문에서 가까워요 · 키 제한 없음',m:['carrousel','teacups']},
   {t:'10:30',n:'구피 키친으로 이동',note:'정문 → 다운타운 디즈니 → 디즈니랜드 호텔, 유모차로 25분쯤 · 모노레일보다 걷는 게 빨라요',m:['goofy']},
-  {t:'11:00',n:'구피 키친 캐릭터 브런치',note:'디즈니랜드 호텔 · 크리스마스 옷 입은 캐릭터들이 테이블로 와요 · 어른 1인 $60 이상 · 예약 필수',m:['goofy']},
+  {t:'11:00',n:'구피 키친 캐릭터 브런치',note:'예약 완료 · 디즈니랜드 호텔 · 크리스마스 옷 입은 캐릭터들이 테이블로 와요 · 어른 1인 $60 이상',m:['goofy']},
   {t:'12:15',n:'공원 재입장 → 툰타운',note:'Runaway Railway · 칩과 데일 GADGETcoaster(키 89cm 이상, 신발 신고 재기) · 놀이터 · 산타 구피',m:['toontown','gadget','railway']},
   {t:'13:15',n:'유모차 낮잠 · 메인 스트리트 산책',note:'아이가 자는 동안 대형 트리, 상점, 간식 · 2시 45분쯤 퍼레이드 자리 잡기',m:['mainst']},
   {t:'15:15',n:'크리스마스 퍼레이드',note:'메인 스트리트 · 산타가 마지막에 나와요 (5:30에 한 번 더)',m:['mainst']},
@@ -250,7 +250,7 @@ for(const k in KIDS)P[k].k=KIDS[k];
 document.getElementById('hotelmap').innerHTML=link(P.hotel);
 document.getElementById('days').innerHTML=D.map(d=>`<section id="${d.id}"><h2>${esc(d.title)}</h2><p class="dsub">${esc(d.sub)}</p>${d.stops.map(s=>`<div class="stop"><div class="t">${esc(s.t)}</div><div><div class="n">${esc(s.n)}</div>${s.note?`<div class="note">${esc(s.note)}</div>`:''}${s.m?`<div class="opts">${s.m.map((k,i)=>link(P[k],s.pick&&i===0)).join('')}</div>`:''}</div></div>`).join('')}</section>`).join('');
 const C=[
- {id:'c7',t:'구피 키친 12/28 오전 11시 브런치 예약',s:'3명 · 자리 1개 남아 있었어요 (12/19 기준)'},
+ {id:'c7',t:'구피 키친 12/28 오전 11시 브런치 예약',s:'3명 · 예약 완료 (확인번호는 디즈니랜드 앱 My Plans에서)'},
  {id:'c1',t:'디즈니랜드 12/28 표 + 파크 예약',s:'공식 사이트 1-Park 표, 성인 1인 $224 · 사자마자 파크 예약까지'},
  {id:'c2',t:'키즈스페이스 12/29 오전 10시 입장',s:'성인·1세 이상 1인 $17 · 현금 불가'},
  {id:'c4',t:'과학센터 엔데버 12/30 10:00',s:'입장 무료, 1인 예약 수수료 $4'},
