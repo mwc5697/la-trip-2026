@@ -99,7 +99,7 @@ footer{padding:22px 0 36px;color:var(--soft);font-size:13px}
 </header>
 
 <nav aria-label="날짜 바로가기"><div class="wrap">
-  <a href="#map">전체 지도</a><a href="#day1">27일 일 · 도착</a><a href="#day2">28일 월 · 디즈니랜드</a><a href="#day3">29일 화 · 키즈스페이스·천문대·그로브</a><a href="#day4">30일 수 · 박물관·귀가</a><a href="#todo">예약 체크</a>
+  <a href="#map">전체 지도</a><a href="#day1">27일 일 · 도착</a><a href="#day2">28일 월 · 디즈니랜드</a><a href="#day3">29일 화 · 키즈스페이스·미라클 마일·그로브</a><a href="#day4">30일 수 · 박물관·귀가</a><a href="#todo">예약 체크</a>
 </div></nav>
 
 <main class="wrap">
@@ -127,13 +127,16 @@ footer{padding:22px 0 36px;color:var(--soft);font-size:13px}
   <ul class="tips">
     <li>디즈니 블루이 쇼와 크리스마스 퍼레이드 시간은 당일 디즈니랜드 앱에서 확인하세요.</li>
     <li>디즈니 개장 시간은 아직 발표 전이에요. 8시 개장을 기준으로 짰어요.</li>
-    <li>더 그로브 인공 눈은 예년 기준 저녁 7시·8시예요. 올해 시간은 홈페이지에서 확인하세요.</li>
+    <li>더 그로브 인공 눈은 올해 기사엔 저녁 6시·8시, 홈페이지엔 7시·8시로 나와 있어요. 5시 45분까지 가면 어느 쪽이든 볼 수 있어요.</li>
+    <li>디즈니 산타는 12월 24일까지만 나와요. 28일엔 같은 자리에서 산타 구피를 만나요.</li>
+    <li>그로브 산타 사진도 12월 24일까지예요.</li>
+    <li>자연사 박물관 공룡 인형극(Dinosaur Encounters)은 주말 위주라 30일(수)엔 없을 수 있어요.</li>
     <li>연말에는 식당 영업시간이 바뀔 수 있어요. 가기 전에 구글 지도로 한 번 확인하세요.</li>
     <li>겨울에는 애리조나가 캘리포니아보다 1시간 빨라요.</li>
   </ul>
 </div></div>
 
-<footer><div class="wrap">각 장소 이름을 누르면 구글 지도가 열려요. 2026년 11월 26일 기준으로 정리한 일정이에요.</div></footer>
+<footer><div class="wrap">각 장소 이름을 누르면 구글 지도가 열려요. 2026년 12월 19일 기준으로 정리한 일정이에요.</div></footer>
 
 <script>
 {
@@ -178,7 +181,8 @@ const P={
  russells:{label:"Russell's",q:"Russell's, 30 N Fair Oaks Ave, Pasadena",id:'ChIJGQgkdXHDwoAR83l6nRw_cqc'},
  artlunch:{label:'Art Lunch',q:'Art Lunch, 88 E Colorado Blvd, Pasadena',id:'ChIJMQ6sKOPDwoARZbPxY1vx484'},
  neighbors:{label:'Neighbors & Friends',q:'Neighbors & Friends Cafe, 88 Union St, Pasadena',id:'ChIJv8JqZADDwoARNVFouGK-hp4'},
- griffith:{label:'그리피스 천문대',q:'Griffith Observatory, 2800 E Observatory Rd, Los Angeles'},
+ tarpits:{label:'라브레아 타르 핏',q:'La Brea Tar Pits, 5801 Wilshire Blvd, Los Angeles'},
+ urbanlight:{label:'LACMA Urban Light',q:'Urban Light, LACMA, 5905 Wilshire Blvd, Los Angeles'},
  farmers:{label:'파머스 마켓',q:'The Original Farmers Market, 6333 W 3rd St, Los Angeles',id:'ChIJmeuOVTC5woARRgUknn4XqXE'},
  gotts:{label:"Gott's",q:"Gott's LA Farmers Market, 6333 W 3rd St, Los Angeles",id:'ChIJeb09aGe5woARU5Tt9T5jspc'},
  marcel:{label:'Monsieur Marcel',q:'Monsieur Marcel, 6333 W 3rd St, Los Angeles',id:'ChIJU4YaWjC5woARPwWF01_gm1Y'},
@@ -204,7 +208,7 @@ const D=[
   {t:'8:00',n:'피터팬 → 덤보',note:'개장하자마자 성을 지나 판타지랜드로. 줄이 금방 길어지는 것부터',m:['peterpan','dumbo']},
   {t:'9:00',n:'회전목마 · 앨리스 · 찻잔',note:'모두 키 제한 없음. 찻잔은 천천히 돌리기',m:['carrousel','alice','teacups']},
   {t:'9:45',n:"it's a small world 홀리데이",note:'배 타고 크리스마스 인형 나라 한 바퀴',m:['smallworld']},
-  {t:'10:15',n:'툰타운: Runaway Railway · 놀이터 · 산타',note:'산타는 올해 툰타운 트롤리 차고에 있어요',m:['toontown','railway']},
+  {t:'10:15',n:'툰타운: Runaway Railway · 놀이터 · 산타 구피',note:'산타는 12/24까지라 28일엔 툰타운 트롤리 차고에서 산타 옷 입은 구피를 만나요',m:['toontown','railway']},
   {t:'11:30',n:'블루이 쇼',note:'공연 시간은 날마다 바뀌니 앱에서 확인하고 순서 조정',m:['bluey']},
   {t:'12:15',n:'점심 (파크 안)',note:'디즈니랜드 앱 모바일 주문으로 줄 서기 줄이기',m:['redrose','troubadour','daisy','plazainn'],pick:1},
   {t:'13:00',n:'유모차 낮잠 + 부부 교대 탑승',note:'Rider Switch로 한 명씩 번갈아 타기 (~15:00)',m:['space','thunder','matterhorn']},
@@ -213,14 +217,17 @@ const D=[
   {t:'해질녘',n:'스토리북 랜드 보트 · 케이시 주니어 기차',note:'미니어처 동화 마을이 노을과 조명에 예뻐요',m:['storybook','casey']},
   {t:'18:00',n:'저녁 (다운타운 디즈니)',note:'정문에서 걸어서. 딘타이펑은 앱으로 미리 대기 등록',m:['dtf','naples','jazz','blacktap'],pick:1},
   {t:'19:30',n:'숙소 복귀',note:'불꽃놀이는 아이 컨디션 보고 선택'}]},
- {id:'day3',title:'12월 29일 (화) · 키즈스페이스 · 천문대 · 그로브',sub:'오전엔 뛰어놀고, 저녁엔 일몰과 인공 눈',stops:[
+ {id:'day3',title:'12월 29일 (화) · 키즈스페이스 · 미라클 마일 · 그로브',sub:'오전엔 뛰어놀고, 저녁엔 불빛과 인공 눈 · 오후 일정은 모두 무료',stops:[
   {t:'9:30',n:'숙소 조식 → 출발',note:'패서디나까지 약 25분'},
   {t:'10:00',n:'키즈스페이스',note:'10시 개장 · 물놀이, 세발자전거 트랙, 매 둥지 놀이 · 갈아입을 옷 챙기기 (~12:30)',m:['kidspace']},
   {t:'12:30',n:'점심 (올드 패서디나)',note:"Russell's는 오후 2시, Neighbors는 3시 마감. 키즈스페이스에서 피크닉도 가능",m:['russells','artlunch','neighbors'],pick:1},
   {t:'13:30',n:'숙소에서 낮잠',note:'돌아오는 차 안에서 잠들어도 OK (~15:00)',m:['hotel']},
-  {t:'15:30',n:'그리피스 천문대',note:'무료 · 할리우드 사인과 LA 전망 · 4시 50분쯤 일몰 · 일몰 무렵 주차 붐빔',m:['griffith']},
-  {t:'18:00',n:'저녁 (파머스 마켓)',note:'더 그로브 바로 옆 시장, 각자 골라 먹기',m:['gotts','marcel','granjero','farmers'],pick:1},
-  {t:'19:00',n:'더 그로브 인공 눈',note:'6시 45분쯤 대형 트리 앞 자리 잡기 · 모자나 후드 챙기기',m:['grove']},
+  {t:'15:45',n:'숙소 출발',note:'미라클 마일까지 약 25분 · 차는 파머스 마켓 주차장에 세우거나 윌셔 거리 미터 주차'},
+  {t:'16:15',n:'라브레아 타르 핏 매머드 연못',note:'무료 · 박물관은 공사로 휴관, 공원은 열려 있어요 · 매머드 가족 조각과 보글보글 타르 · 일부 구역은 공사로 막혀 있을 수 있어요',m:['tarpits']},
+  {t:'16:45',n:'LACMA Urban Light',note:'무료 · 타르 핏 바로 옆 · 옛 가로등 202개가 해 질 녘(4시 50분쯤) 자동으로 켜져요 · 가족사진 명소',m:['urbanlight']},
+  {t:'17:30',n:'더 그로브로 이동',note:'차로 5분 · 대형 트리 앞에 자리 잡기 · 무료 2층 트롤리도 타보기',m:['grove']},
+  {t:'18:00',n:'더 그로브 인공 눈',note:'무료 · 6시 공연이 없으면 7시나 8시에 봐요 · 모자나 후드 챙기기',m:['grove']},
+  {t:'18:20',n:'저녁 (파머스 마켓)',note:'그로브 바로 옆 시장, 각자 골라 먹기 · 시장 가게에서 주차 확인 받으면 90분 무료',m:['gotts','marcel','granjero','farmers'],pick:1},
   {t:'19:30',n:'숙소 복귀'}]},
  {id:'day4',title:'12월 30일 (수) · 박물관 & 귀가',sub:'공룡과 우주왕복선 보고, 점심 먹고 출발',stops:[
   {t:'8:30',n:'조식 → 체크아웃',note:'9:30까지 짐 싣고 출발'},
@@ -251,18 +258,17 @@ const ST={
  hotel:{n:'숙소·L.A. LIVE',s:'숙소',lat:34.0455,lon:-118.2665,a:'start',dx:12,dy:24},
  disney:{n:'디즈니랜드',s:'디즈니',lat:33.811,lon:-117.921,a:'end',dx:-12,dy:5},
  kid:{n:'키즈스페이스·올드 패서디나',s:'키즈스페이스',lat:34.1515,lon:-118.159,a:'end',dx:-12,dy:-8},
- griffith:{n:'그리피스 천문대',s:'천문대',lat:34.1184,lon:-118.3004,a:'middle',dx:0,dy:-14},
- grove:{n:'더 그로브·파머스 마켓',s:'그로브',lat:34.072,lon:-118.359,a:'middle',dx:0,dy:26},
+ grove:{n:'미라클 마일·그로브',s:'그로브',lat:34.072,lon:-118.359,a:'middle',dx:0,dy:26},
  museum:{n:'자연사 박물관·과학센터',s:'박물관',lat:34.0165,lon:-118.287,a:'end',dx:-12,dy:6},
  philippe:{n:'Philippe',s:'Philippe',lat:34.0597,lon:-118.2371,a:'start',dx:12,dy:-6}
 };
 const R=[
  {id:'d1',label:'27일 도착',c:'#d99a00',path:['hotel']},
  {id:'d2',label:'28일 디즈니',c:'#ff5a3c',path:['hotel','disney','hotel']},
- {id:'d3',label:'29일 키즈스페이스·천문대·그로브',c:'#1f7ab8',path:['hotel','kid','hotel','griffith','grove','hotel']},
+ {id:'d3',label:'29일 키즈스페이스·미라클 마일·그로브',c:'#1f7ab8',path:['hotel','kid','hotel','grove','hotel']},
  {id:'d4',label:'30일 박물관·귀가',c:'#2a9d6f',path:['hotel','museum','philippe','EAST']}
 ];
-const GQ={hotel:'Residence Inn Los Angeles L.A. LIVE',disney:'Disneyland Park, Anaheim',kid:"Kidspace Children's Museum, Pasadena",griffith:'Griffith Observatory',grove:'The Grove, Los Angeles',museum:'Natural History Museum of Los Angeles County',philippe:'Philippe The Original, Los Angeles',EAST:'Blythe, CA'};
+const GQ={hotel:'Residence Inn Los Angeles L.A. LIVE',disney:'Disneyland Park, Anaheim',kid:"Kidspace Children's Museum, Pasadena",grove:'The Grove, Los Angeles',museum:'Natural History Museum of Los Angeles County',philippe:'Philippe The Original, Los Angeles',EAST:'Blythe, CA'};
 const dir=p=>{const q=p.map(k=>GQ[k]);const o=q[0],d=q[q.length-1],w=q.slice(1,-1);return 'https://www.google.com/maps/dir/?api=1&travelmode=driving&origin='+encodeURIComponent(o)+'&destination='+encodeURIComponent(d)+(w.length?'&waypoints='+encodeURIComponent(w.join('|')):'')};
 document.getElementById('routes').innerHTML=R.filter(r=>r.path.length>1).map(r=>`<a class="map" href="${esc(dir(r.path))}" target="_blank" rel="noopener" style="border-color:${r.c}">${pin}${esc(r.label)} 경로</a>`).join('');
 let sel='all';
