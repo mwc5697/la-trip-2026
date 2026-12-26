@@ -99,7 +99,7 @@ footer{padding:22px 0 36px;color:var(--soft);font-size:13px}
 </header>
 
 <nav aria-label="날짜 바로가기"><div class="wrap">
-  <a href="#map">전체 지도</a><a href="#day1">27일 일 · 도착</a><a href="#day2">28일 월 · 디즈니랜드</a><a href="#day3">29일 화 · 키즈스페이스·미라클 마일·그로브</a><a href="#day4">30일 수 · 조슈아 트리·귀가</a><a href="#todo">예약 체크</a>
+  <a href="#map">전체 지도</a><a href="#day1">27일 일 · 도착</a><a href="#day2">28일 월 · 디즈니랜드</a><a href="#day3">29일 화 · 씨월드 샌디에이고</a><a href="#day4">30일 수 · 조슈아 트리·귀가</a><a href="#todo">예약 체크</a>
 </div></nav>
 
 <main class="wrap">
@@ -127,17 +127,16 @@ footer{padding:22px 0 36px;color:var(--soft);font-size:13px}
   <ul class="tips">
     <li>12/28 디즈니 공연 시간 (TouringPlans 기준): 퍼레이드 3:15·5:30, 블루이 쇼 11:00·12:20·1:40·3:40·4:35, small world 점등식 5:00, 불꽃놀이 9:30. 당일 디즈니랜드 앱에서 한 번 더 확인하세요.</li>
     <li>12/28 디즈니랜드는 오전 8시부터 자정까지 열어요.</li>
-    <li>디즈니 다음 날(29일)은 늦게 자니 키즈스페이스 출발이 늦어져도 괜찮아요.</li>
-    <li>더 그로브 인공 눈은 올해 기사엔 저녁 6시·8시, 홈페이지엔 7시·8시로 나와 있어요. 5시 45분까지 가면 어느 쪽이든 볼 수 있어요.</li>
+    <li>12/29 씨월드 쇼 시간 (공식 일정표 기준): 범고래 12:00·2:00·4:00·6:00, 돌고래 10:30·11:00·11:30·2:30·3:30, 크리스마스 돌고래 5:00·7:00, 아기상어 11:30·2:00·5:00, 퍼레이드 4:30·7:00. 당일 아침 씨월드 앱으로 한 번 더 확인하세요.</li>
+    <li>씨월드 쇼는 15~20분 전에 가야 자리가 좋아요. 앞쪽 "Soak Zone"은 물에 흠뻑 젖으니 아이와는 피하세요.</li>
     <li>디즈니 산타는 12월 24일까지만 나와요. 28일엔 같은 자리에서 산타 구피를 만나요.</li>
-    <li>그로브 산타 사진도 12월 24일까지예요.</li>
     <li>조슈아 트리: 촐라 선인장 정원은 2027년 4월 29일까지 폐쇄, 스컬 록 트레일 일부는 3월 11일까지 공사 중이에요. 12월 사막은 바람이 차니 아이 겉옷을 챙기세요.</li>
     <li>연말에는 식당 영업시간이 바뀔 수 있어요. 가기 전에 구글 지도로 한 번 확인하세요.</li>
     <li>겨울에는 애리조나가 캘리포니아보다 1시간 빨라요.</li>
   </ul>
 </div></div>
 
-<footer><div class="wrap">각 장소 이름을 누르면 구글 지도가 열려요. 2026년 12월 19일 기준으로 정리한 일정이에요.</div></footer>
+<footer><div class="wrap">각 장소 이름을 누르면 구글 지도가 열려요. 2026년 12월 26일 기준으로 정리한 일정이에요.</div></footer>
 
 <script>
 {
@@ -181,7 +180,12 @@ const P={
  naples:{label:'Naples',q:'Naples Ristorante E Bar, 1550 Disneyland Dr, Anaheim',id:'ChIJLbm_idjX3IAR2G3pGqfrAug'},
  jazz:{label:'Jazz Kitchen',q:'Jazz Kitchen Coastal Grill and Patio, 1590 Disneyland Dr, Anaheim',id:'ChIJfRi5idjX3IARENv5Sj0d3KM'},
  blacktap:{label:'Black Tap',q:'Black Tap Craft Burgers & Shakes, 1540 Disneyland Dr, Anaheim',id:'ChIJaSS_Nm3X3IARYWdEYPfnLGA'},
- kidspace:{label:'키즈스페이스',q:"Kidspace Children's Museum, 480 N Arroyo Blvd, Pasadena"},
+ seaworld:{label:'씨월드 샌디에이고',q:'SeaWorld San Diego, 500 Sea World Dr, San Diego'},
+ rescuejr:{label:'Rescue Jr. (아이 놀이 구역)',q:'Rescue Jr., SeaWorld San Diego'},
+ penguin:{label:'펭귄관',q:'Penguin Encounter, SeaWorld San Diego'},
+ shark:{label:'상어 터널',q:'Shark Encounter, SeaWorld San Diego'},
+ orca:{label:'범고래 공연장',q:'Orca Encounter, SeaWorld San Diego'},
+ dolphin:{label:'돌고래 공연장',q:'Dolphin Stadium, SeaWorld San Diego'},
  russells:{label:"Russell's",q:"Russell's, 30 N Fair Oaks Ave, Pasadena",id:'ChIJGQgkdXHDwoAR83l6nRw_cqc'},
  artlunch:{label:'Art Lunch',q:'Art Lunch, 88 E Colorado Blvd, Pasadena',id:'ChIJMQ6sKOPDwoARZbPxY1vx484'},
  neighbors:{label:'Neighbors & Friends',q:'Neighbors & Friends Cafe, 88 Union St, Pasadena',id:'ChIJv8JqZADDwoARNVFouGK-hp4'},
@@ -230,18 +234,20 @@ const D=[
   {t:'20:30',n:'메인 스트리트에 자리 잡기',note:'성이 잘 보이는 곳 · 아이 귀마개 끼우기',m:['mainst']},
   {t:'21:30',n:'불꽃놀이 Believe…In Holiday Magic',note:'메인 스트리트에 인공 눈도 내려요',m:['mainst']},
   {t:'21:50',n:'퇴장 → 숙소로',note:'잠옷 입혀서 차에서 바로 재우기 · 10시 45분쯤 숙소 도착'}]},
- {id:'day3',title:'12월 29일 (화) · 키즈스페이스 · 미라클 마일 · 그로브',sub:'오전엔 뛰어놀고, 저녁엔 불빛과 인공 눈 · 오후 일정은 모두 무료',stops:[
-  {t:'9:30',n:'숙소 조식 → 출발',note:'패서디나까지 약 25분'},
-  {t:'10:00',n:'키즈스페이스',note:'10시 개장 · 물놀이, 세발자전거 트랙, 매 둥지 놀이 · 갈아입을 옷 챙기기 (~12:30)',m:['kidspace']},
-  {t:'12:30',n:'점심 (올드 패서디나)',note:"Russell's는 오후 2시, Neighbors는 3시 마감. 키즈스페이스에서 피크닉도 가능",m:['russells','artlunch','neighbors'],pick:1},
-  {t:'13:30',n:'숙소에서 낮잠',note:'돌아오는 차 안에서 잠들어도 OK (~15:00)',m:['hotel']},
-  {t:'15:45',n:'숙소 출발',note:'미라클 마일까지 약 25분 · 차는 파머스 마켓 주차장에 세우거나 윌셔 거리 미터 주차'},
-  {t:'16:15',n:'라브레아 타르 핏 매머드 연못',note:'무료 · 박물관은 공사로 휴관, 공원은 열려 있어요 · 매머드 가족 조각과 보글보글 타르 · 일부 구역은 공사로 막혀 있을 수 있어요',m:['tarpits']},
-  {t:'16:45',n:'LACMA Urban Light',note:'무료 · 타르 핏 바로 옆 · 옛 가로등 202개가 해 질 녘(4시 50분쯤) 자동으로 켜져요 · 가족사진 명소',m:['urbanlight']},
-  {t:'17:30',n:'더 그로브로 이동',note:'차로 5분 · 대형 트리 앞에 자리 잡기 · 무료 2층 트롤리도 타보기',m:['grove']},
-  {t:'18:00',n:'더 그로브 인공 눈',note:'무료 · 6시 공연이 없으면 7시나 8시에 봐요 · 모자나 후드 챙기기',m:['grove']},
-  {t:'18:20',n:'저녁 (파머스 마켓)',note:'그로브 바로 옆 시장, 각자 골라 먹기 · 시장 가게에서 주차 확인 받으면 90분 무료',m:['gotts','marcel','granjero','farmers'],pick:1},
-  {t:'19:30',n:'숙소 복귀'}]},
+ {id:'day3',title:'12월 29일 (화) · 씨월드 샌디에이고',sub:'아기상어 · 돌고래 · 범고래 · 크리스마스 돌고래 쇼까지 하루에 다 보기 · 2세 이하 무료',stops:[
+  {t:'8:00',n:'숙소 조식',note:'디즈니 다음 날이라 피곤해도 쇼 시간 때문에 조금 일찍 · 갈아입을 옷, 겉옷 챙기기'},
+  {t:'8:30',n:'씨월드로 출발',note:'I-5 남쪽으로 약 2시간 30분 · 아이는 차에서 한숨 더 자요',m:['seaworld']},
+  {t:'11:00',n:'도착 → Rescue Jr.',note:'2살 아이용 놀이 구역 · 쇼 전에 잠깐 뛰어놀기',m:['rescuejr']},
+  {t:'11:30',n:'🦈 아기상어 크리스마스 쇼',note:"Baby Shark's Christmas Adventure · 14:00는 낮잠, 17:00는 크리스마스 돌고래 쇼와 겹쳐서 이 시간에 봐요",m:['seaworld']},
+  {t:'12:00',n:'점심 (공원 안)',note:'공원 안 식당에서'},
+  {t:'12:45',n:'유모차 낮잠 · 펭귄관 · 상어 터널',note:'아이가 자는 동안 실내 수족관 구경 (~14:15)',m:['penguin','shark']},
+  {t:'14:30',n:'🐬 돌고래 쇼 (Dolphin Adventures)',note:'1년 내내 하는 쇼 · 15~20분 전에 자리 잡기',m:['dolphin']},
+  {t:'15:15',n:'놀이 구역 · 수족관 구경',note:'Rescue Jr.에서 한 번 더 놀거나 쉬기',m:['rescuejr']},
+  {t:'16:00',n:'🐋 범고래 쇼 (Orca Encounter)',note:'15~20분 전에 자리 잡기 · 앞쪽 Soak Zone은 피하기',m:['orca']},
+  {t:'16:30',n:'크리스마스 퍼레이드 · 트리 점등식',note:'범고래 쇼 끝나고 가능하면 · 7시에 퍼레이드 한 번 더',m:['seaworld']},
+  {t:'17:00',n:'🎄 크리스마스 돌고래 쇼 (Dolphin Island Christmas)',note:'크리스마스 시즌에만 하는 올해 새 쇼 · 하와이·태평양 섬 음악 · 아기 돌고래 솔스티스',m:['dolphin']},
+  {t:'17:45',n:'LA로 출발',note:'저녁은 오는 길에 · 아이는 잠옷 입혀서 차에서 재우기'},
+  {t:'20:15',n:'숙소 도착',m:['hotel']}]},
  {id:'day4',title:'12월 30일 (수) · 조슈아 트리 & 귀가',sub:'집에 가는 길에 사막 국립공원 · 차로 둘러보고 짧게 내려서 보기',stops:[
   {t:'7:30',n:'조식 → 체크아웃',note:'8시에 짐 싣고 출발 · 아이 겉옷, 모자, 물, 간식 넉넉히'},
   {t:'8:00',n:'조슈아 트리로 출발',note:'약 2시간 45분 · I-10 → CA-62 · 아이는 차에서 쉬어요'},
@@ -261,7 +267,7 @@ document.getElementById('days').innerHTML=D.map(d=>`<section id="${d.id}"><h2>${
 const C=[
  {id:'c7',t:'구피 키친 12/28 오전 11시 브런치 예약',s:'3명 · 예약 완료 (확인번호는 디즈니랜드 앱 My Plans에서)'},
  {id:'c1',t:'디즈니랜드 12/28 표 + 파크 예약',s:'공식 사이트 1-Park 표, 성인 1인 $224 · 사자마자 파크 예약까지'},
- {id:'c2',t:'키즈스페이스 12/29 오전 10시 입장',s:'성인·1세 이상 1인 $17 · 현금 불가'},
+ {id:'c2',t:'씨월드 12/29 입장권 (어른 2명)',s:'온라인으로 미리 · 월~목 $89부터 · 2세 이하 무료'},
  {id:'c8',t:'조슈아 트리 입장권 (차 1대 $30)',s:'입구에서 사도 되고, 온라인으로 사면 캡처해 두기'},
  {id:'c5',t:'딘타이펑 12/28 당일 앱 대기 등록',s:'오후 5시쯤, 저녁 먹으러 나가기 1시간 전에'},
  {id:'c6',t:'아이 귀마개 챙기기',s:'12/28 밤 불꽃놀이용'}
@@ -272,18 +278,17 @@ box.innerHTML=C.map(c=>`<label class="chk"><input type="checkbox" id="${c.id}"${
 box.addEventListener('change',e=>{saved[e.target.id]=e.target.checked;try{localStorage.setItem('la-trip-checks',JSON.stringify(saved))}catch(err){}});
 
 const ST={
- hotel:{n:'숙소·L.A. LIVE',s:'숙소',lat:34.0455,lon:-118.2665,a:'start',dx:12,dy:24},
+ hotel:{n:'숙소·L.A. LIVE',s:'숙소',lat:34.0455,lon:-118.2665,a:'end',dx:-14,dy:5},
  disney:{n:'디즈니랜드',s:'디즈니',lat:33.811,lon:-117.921,a:'end',dx:-12,dy:5},
- kid:{n:'키즈스페이스·올드 패서디나',s:'키즈스페이스',lat:34.1515,lon:-118.159,a:'end',dx:-12,dy:-8},
- grove:{n:'미라클 마일·그로브',s:'그로브',lat:34.072,lon:-118.359,a:'middle',dx:0,dy:26}
+ seaworld:{n:'씨월드 샌디에이고',s:'씨월드',lat:32.7641,lon:-117.2264,a:'end',dx:-12,dy:5}
 };
 const R=[
  {id:'d1',label:'27일 도착',c:'#d99a00',path:['hotel']},
  {id:'d2',label:'28일 디즈니',c:'#ff5a3c',path:['hotel','disney','hotel']},
- {id:'d3',label:'29일 키즈스페이스·미라클 마일·그로브',c:'#1f7ab8',path:['hotel','kid','hotel','grove','hotel']},
+ {id:'d3',label:'29일 씨월드',c:'#1f7ab8',path:['hotel','seaworld','hotel']},
  {id:'d4',label:'30일 조슈아 트리·귀가',c:'#2a9d6f',path:['hotel','jt','cw','EAST'],draw:['hotel','EAST']}
 ];
-const GQ={hotel:'Residence Inn Los Angeles L.A. LIVE',disney:'Disneyland Park, Anaheim',kid:"Kidspace Children's Museum, Pasadena",grove:'The Grove, Los Angeles',jt:'Skull Rock, Joshua Tree National Park',cw:'Cottonwood Visitor Center, Joshua Tree National Park',EAST:'Blythe, CA'};
+const GQ={hotel:'Residence Inn Los Angeles L.A. LIVE',disney:'Disneyland Park, Anaheim',seaworld:'SeaWorld San Diego',jt:'Skull Rock, Joshua Tree National Park',cw:'Cottonwood Visitor Center, Joshua Tree National Park',EAST:'Blythe, CA'};
 const dir=p=>{const q=p.map(k=>GQ[k]);const o=q[0],d=q[q.length-1],w=q.slice(1,-1);return 'https://www.google.com/maps/dir/?api=1&travelmode=driving&origin='+encodeURIComponent(o)+'&destination='+encodeURIComponent(d)+(w.length?'&waypoints='+encodeURIComponent(w.join('|')):'')};
 document.getElementById('routes').innerHTML=R.filter(r=>r.path.length>1).map(r=>`<a class="map" href="${esc(dir(r.path))}" target="_blank" rel="noopener" style="border-color:${r.c}">${pin}${esc(r.label)} 경로</a>`).join('');
 let sel='all';
