@@ -114,7 +114,7 @@ footer{padding:22px 0 36px;color:var(--soft);font-size:13px}
 <main class="wrap">
   <div class="hotel">
     <b>숙소: Residence Inn by Marriott Los Angeles L.A. LIVE</b>
-    <span class="note">체크인 오후 4시 · 체크아웃 오전 11시 · 조식 포함 · 발레파킹 하루 $62</span>
+    <span class="note">체크인 오후 4시 · 체크아웃 오전 11시 · 조식 포함 · 주차는 SpotHero 예약 완료: 926 James M Wood Blvd 야외 주차장 (걸어서 3분, 12/27 18:45 → 12/30 08:30, 드나들기 가능)</span>
     <div class="opts" id="hotelmap"></div>
   </div>
   <section class="mapbox" id="map">
@@ -162,6 +162,9 @@ const P={
  farmerboys:{label:'Farmer Boys',q:'Farmer Boys, 81959 CA-111, Indio, CA',id:'ChIJ8_PIOyn42oARWs_NhmUToCY'},
  shields:{label:'The Cafe at Shields',q:'The Cafe at Shields, 80225 CA-111, Indio, CA',id:'ChIJR57W3FH42oARB61k4Bce-iA'},
  pueblo:{label:'Pueblo Viejo Grill',q:'Pueblo Viejo Grill, 81931 CA-111, Indio, CA',id:'ChIJsVE1KSn42oARLBACDoQL4qw'},
+ jmw:{label:'926 James M Wood 주차장',q:'926 James M Wood Blvd, Los Angeles, CA 90015'},
+ dd:{label:'다운타운 디즈니',q:'Downtown Disney District, Anaheim'},
+ monorail:{label:'모노레일 (다운타운 디즈니 역)',q:'Disneyland Monorail Downtown Disney Station, Anaheim'},
  kingsley:{label:'535 S Kingsley Dr',q:'535 S Kingsley Dr, Los Angeles, CA 90020'},
  brighton:{label:'Brighton 공영 주차장',q:'Brighton Public Parking, Brighton Way, Beverly Hills, CA'},
  gucci:{label:'Gucci 로데오 드라이브',q:'Gucci, 347 North Rodeo Drive, Beverly Hills, CA'},
@@ -234,41 +237,41 @@ const D=[
   {t:'15:25',n:'베벌리힐스로 출발',note:'약 6마일, 일요일 오후 20~25분 · 윌셔 거리로 쭉 서쪽'},
   {t:'15:50',n:'베벌리힐스 도착 · Brighton 공영 주차장',note:'Brighton Way · 주차하고 유모차 꺼내기',m:['brighton']},
   {t:'16:00',n:'Gucci 도착 (걸어서)',note:'347 N Rodeo Dr · 주차장에서 로데오 드라이브로 걸어서 5분 안팎',m:['gucci']},
-  {t:'19:00',n:'숙소 도착 & 체크인',note:'베벌리힐스에서 차로 약 30~40분 · 발레파킹 이용',m:['hotel']},
+  {t:'19:00',n:'숙소 도착 & 체크인',note:'베벌리힐스에서 차로 약 30~40분 · 숙소 앞에서 가족과 짐 먼저 내리고 926 James M Wood Blvd 주차장(SpotHero 예약 완료, 걸어서 3분)에 주차 · 차 안에 귀중품 두지 않기',m:['hotel','jmw']},
   {t:'19:30',n:'저녁',note:'둘 다 숙소에서 걸어서 2분. Lazy Dog은 자정까지, Sol Agave는 일요일 밤 10시까지. 한식이 당기면 코리아타운(숙소에서 차로 15분)',m:['lazydog','solagave','bulgogi'],pick:1},
   {t:'20:30',n:'L.A. LIVE 트리 & 아이스링크 산책',note:'저녁 먹고 숙소 들어가는 길에 잠깐',m:['lalive']}]},
- {id:'day2',title:'12월 28일 (월) · 디즈니랜드 파크',sub:'구피 키친 캐릭터 브런치 + 불꽃놀이 · 아이 키(90cm)로 탈 수 있는 기구 위주',stops:[
+ {id:'day2',title:'12월 28일 (월) · 디즈니랜드 파크',sub:'구피 키친 브런치 → 모노레일로 입장 → 툰타운 → 판타지랜드 → 서쪽으로 돌아 불꽃놀이 · 한 방향으로 도는 동선 · 아이 키(90cm)로 탈 수 있는 기구 위주',stops:[
   {t:'8:15',n:'숙소 조식 (가볍게)',note:'11시 브런치가 있으니 조금만 · 잠옷과 아이 귀마개 챙기기'},
-  {t:'9:00',n:'숙소 출발',note:'연말이라 약 50분 · 주차는 디즈니 공식($40) 또는 하버 쪽 SpotHero 주차장',m:['disney']},
-  {t:'10:00',n:'입장 → 회전목마 · 찻잔',note:'성 바로 뒤라 정문에서 가까워요 · 키 제한 없음',m:['carrousel','teacups']},
-  {t:'10:30',n:'구피 키친으로 이동',note:'정문 → 다운타운 디즈니 → 디즈니랜드 호텔, 유모차로 25분쯤 · 모노레일보다 걷는 게 빨라요',m:['goofy']},
+  {t:'9:00',n:'숙소 출발',note:'연말이라 약 50분 · Mickey & Friends 공식 주차장($40) → 트램 타고 다운타운 디즈니로',m:['disney']},
+  {t:'10:00',n:'다운타운 디즈니 크리스마스 산책 → 디즈니랜드 호텔',note:'공원에 들어갔다 다시 나오지 않고, 브런치 장소 쪽에서 오전을 보내요 · 호텔 로비 트리 구경',m:['dd','goofy']},
   {t:'11:00',n:'구피 키친 캐릭터 브런치',note:'예약 완료 · 디즈니랜드 호텔 · 크리스마스 옷 입은 캐릭터들이 테이블로 와요 · 어른 1인 $60 이상',m:['goofy']},
-  {t:'12:15',n:'공원 재입장 → 툰타운',note:'Runaway Railway · 칩과 데일 GADGETcoaster(키 89cm 이상, 신발 신고 재기) · 놀이터 · 산타 구피',m:['toontown','gadget','railway']},
-  {t:'13:15',n:'유모차 낮잠 · 메인 스트리트 산책',note:'아이가 자는 동안 대형 트리, 상점, 간식 · 2시 45분쯤 퍼레이드 자리 잡기',m:['mainst']},
-  {t:'15:15',n:'크리스마스 퍼레이드',note:'메인 스트리트 · 산타가 마지막에 나와요 (5:30에 한 번 더)',m:['mainst']},
-  {t:'16:00',n:"it's a small world 홀리데이",note:'배가 한 번에 많이 태워서 줄이 빨리 줄어요',m:['smallworld']},
-  {t:'16:35',n:'블루이 쇼',note:'판타지랜드 극장 · 4:35 공연 (놓치면 다른 시간은 앱에서 확인)',m:['bluey']},
+  {t:'12:15',n:'모노레일 타고 공원 입장',note:'다운타운 디즈니 역 → 투모로랜드에 바로 내려요 (디즈니 표 필요) · 아이가 좋아하는 탈것 하나 추가 · 운행 안 하거나 줄이 길면 정문까지 걸어서 20분',m:['monorail']},
+  {t:'12:30',n:'오토피아',note:'투모로랜드, 모노레일 역 바로 옆 · 키 81cm 이상, 어른이 운전하고 아이는 옆자리',m:['autopia']},
+  {t:'13:00',n:'툰타운',note:'small world 옆길로 북쪽 · Runaway Railway · 칩과 데일 GADGETcoaster(키 89cm 이상, 신발 신고 재기) · 놀이터 · 산타 구피',m:['toontown','gadget','railway']},
+  {t:'14:00',n:'유모차 낮잠 · 판타지랜드에서 쉬기',note:'툰타운 바로 아래라 멀리 안 가요 · 2시 45분쯤 small world 앞 퍼레이드 길에 자리 잡기',m:['smallworld']},
+  {t:'15:15',n:'크리스마스 퍼레이드 (small world 앞)',note:'퍼레이드는 small world와 메인 스트리트 사이를 지나가요 · 이 자리에서 보면 메인 스트리트까지 내려갔다 올 필요가 없어요 · 이쪽 지나는 시간은 앱에서 확인 (5:30에 한 번 더)',m:['smallworld']},
+  {t:'15:45',n:"it's a small world 홀리데이",note:'배가 한 번에 많이 태워서 줄이 빨리 줄어요',m:['smallworld']},
+  {t:'16:35',n:'블루이 쇼',note:'판타지랜드 극장, small world 바로 옆 · 4:35 공연 (놓치면 다른 시간은 앱에서 확인)',m:['bluey']},
   {t:'17:00',n:"it's a small world 점등식",note:'하루 한 번 · 극장 바로 옆, 건물 전체에 불이 켜져요',m:['smallworld']},
-  {t:'17:15',n:'피터팬 · 덤보',note:'두 번째 퍼레이드 시간이라 줄이 줄어드는 경우가 많아요',m:['peterpan','dumbo']},
-  {t:'18:15',n:'저녁 (다운타운 디즈니)',note:'정문에서 걸어서 5분 · 재입장하려면 티켓 챙기기 · 딘타이펑은 앱으로 미리 대기 등록',m:['dtf','naples','jazz','blacktap'],pick:1},
-  {t:'19:30',n:'재입장 → 오토피아',note:'키 81cm 이상, 어른이 운전하고 아이는 옆자리 · 밤 드라이브',m:['autopia']},
-  {t:'20:00',n:'곰돌이 푸 또는 정글 크루즈',note:'시간 되는 대로 하나 · 불 켜진 밤 정글 크루즈',m:['pooh','jungle']},
-  {t:'20:30',n:'메인 스트리트에 자리 잡기',note:'성이 잘 보이는 곳 · 아이 귀마개 끼우기',m:['mainst']},
+  {t:'17:15',n:'피터팬 · 덤보 · 회전목마 · 찻잔',note:'판타지랜드에 모여 있어요 · 두 번째 퍼레이드 시간이라 줄이 줄어드는 경우가 많아요 · 키 제한 없음',m:['peterpan','dumbo','carrousel','teacups']},
+  {t:'18:15',n:'저녁 (판타지랜드)',note:'공원 밖 다운타운 디즈니까지 안 나가요 · Red Rose Taverne는 키즈 메뉴, Troubadour Tavern은 극장 옆 간단 식사',m:['redrose','troubadour'],pick:1},
+  {t:'19:15',n:'곰돌이 푸 → 정글 크루즈',note:'서쪽으로 돌아 메인 스트리트 방향으로 · 불 켜진 밤 정글 크루즈',m:['pooh','jungle']},
+  {t:'20:30',n:'메인 스트리트에 자리 잡기',note:'정글 크루즈에서 바로 · 성이 잘 보이는 곳 · 아이 귀마개 끼우기',m:['mainst']},
   {t:'21:30',n:'불꽃놀이 Believe…In Holiday Magic',note:'메인 스트리트에 인공 눈도 내려요',m:['mainst']},
-  {t:'21:50',n:'퇴장 → 숙소로',note:'잠옷 입혀서 차에서 바로 재우기 · 10시 45분쯤 숙소 도착'}],
+  {t:'21:50',n:'퇴장 → 트램 → 숙소로',note:'정문 바로 앞이라 나가기 편해요 · 잠옷 입혀서 차에서 바로 재우기 · 10시 45분쯤 숙소 도착'}],
   walk:[
-   {label:'① 오전: 입장 → 회전목마 → 찻잔 → 구피 키친',pts:['Disneyland Park Main Entrance, Anaheim',"King Arthur Carrousel, Disneyland Park","Mad Tea Party, Disneyland Park","Goofy's Kitchen, Disneyland Hotel, Anaheim"]},
-   {label:'② 낮: 구피 키친 → 툰타운 → 메인 스트리트',pts:["Goofy's Kitchen, Disneyland Hotel, Anaheim","Mickey's Toontown, Disneyland Park","Main Street U.S.A., Disneyland Park"]},
-   {label:'③ 오후: small world → 블루이 → 피터팬 → 다운타운 디즈니',pts:["Main Street U.S.A., Disneyland Park","it's a small world, Disneyland Park","Fantasyland Theatre, Disneyland Park","Peter Pan's Flight, Disneyland Park","Din Tai Fung, 1547 Disneyland Dr, Anaheim"]},
-   {label:'④ 밤: 오토피아 → 곰돌이 푸 → 불꽃놀이',pts:["Din Tai Fung, 1547 Disneyland Dr, Anaheim","Autopia, Disneyland Park","The Many Adventures of Winnie the Pooh, Disneyland Park","Main Street U.S.A., Disneyland Park"]}],
+   {label:'① 오전: 다운타운 디즈니 → 구피 키친 → 모노레일 → 오토피아',pts:['Downtown Disney District, Anaheim',"Goofy's Kitchen, Disneyland Hotel, Anaheim",'Autopia, Disneyland Park']},
+   {label:'② 낮: 오토피아 → 툰타운 → small world',pts:['Autopia, Disneyland Park',"Mickey's Toontown, Disneyland Park","it's a small world, Disneyland Park"]},
+   {label:'③ 오후: small world → 블루이 → 피터팬 → Red Rose 저녁',pts:["it's a small world, Disneyland Park","Fantasyland Theatre, Disneyland Park","Peter Pan's Flight, Disneyland Park","Red Rose Taverne, Disneyland Park"]},
+   {label:'④ 밤: 곰돌이 푸 → 정글 크루즈 → 불꽃놀이',pts:["Red Rose Taverne, Disneyland Park","The Many Adventures of Winnie the Pooh, Disneyland Park","Jungle Cruise, Disneyland Park","Main Street U.S.A., Disneyland Park"]}],
   sch:{vb:'0 0 360 300',
    zones:[{x:122,y:8,w:96,h:40,t:'툰타운'},{x:106,y:56,w:150,h:66,t:'판타지랜드'},{x:236,y:110,w:110,h:70,t:'투모로랜드'},{x:14,y:70,w:86,h:56,t:'크리터 컨트리'},{x:40,y:132,w:84,h:52,t:'어드벤처랜드'},{x:148,y:150,w:56,h:96,t:'메인 스트리트'},{x:8,y:252,w:140,h:40,t:'호텔 · 다운타운 디즈니'}],
-   castle:[176,132],phase:[[0,3],[3,5],[5,9],[9,12]],
-   stops:[[176,268,'입장'],[160,100,'회전목마'],[206,104,'찻잔'],[30,272,'구피 키친'],[170,28,'툰타운'],[176,205,'메인 스트리트'],[226,66,'small world'],[244,90,'블루이 쇼'],[132,92,'피터팬·덤보'],[110,274,'다운타운 디즈니'],[290,130,'오토피아'],[50,92,'곰돌이 푸'],[176,190,'불꽃놀이 자리']]}},
+   castle:[176,132],phase:[[0,2],[2,4],[4,7],[7,11]],
+   stops:[[105,272,'다운타운 디즈니'],[30,272,'구피 키친'],[292,140,'모노레일 → 오토피아'],[170,28,'툰타운'],[222,64,'낮잠 · 퍼레이드 · small world'],[248,90,'블루이 쇼 · 점등식'],[150,96,'피터팬·덤보·회전목마·찻잔'],[120,112,'Red Rose 저녁'],[52,94,'곰돌이 푸'],[78,160,'정글 크루즈'],[176,200,'불꽃놀이'],[176,270,'퇴장']]}},
  {id:'day3',title:'12월 29일 (화) · 씨월드 샌디에이고',sub:'아기상어 · 돌고래 · 범고래 · 크리스마스 돌고래 쇼까지 하루에 다 보기 · 2세 이하 무료',stops:[
   {t:'8:00',n:'숙소 조식',note:'디즈니 다음 날이라 피곤해도 쇼 시간 때문에 조금 일찍 · 갈아입을 옷, 겉옷 챙기기'},
   {t:'8:30',n:'씨월드로 출발',note:'I-5 남쪽으로 약 2시간 30분 · 아이는 차에서 한숨 더 자요',m:['seaworld']},
-  {t:'11:00',n:'도착 → Rescue Jr.',note:'2살 아이용 놀이 구역 · 쇼 전에 잠깐 뛰어놀기',m:['rescuejr']},
+  {t:'11:00',n:'도착 → Rescue Jr.',note:'모바일 티켓 보여주고 입장 (구매 완료) · 2살 아이용 놀이 구역 · 쇼 전에 잠깐 뛰어놀기',m:['rescuejr']},
   {t:'11:30',n:'🦈 아기상어 크리스마스 쇼',note:"Baby Shark's Christmas Adventure · 14:00는 낮잠, 17:00는 크리스마스 돌고래 쇼와 겹쳐서 이 시간에 봐요",m:['seaworld']},
   {t:'12:00',n:'점심 (공원 안)',note:'공원 안 식당에서'},
   {t:'12:45',n:'유모차 낮잠 · 펭귄관 · 상어 터널',note:'아이가 자는 동안 실내 수족관 구경 (~14:15)',m:['penguin','shark']},
@@ -311,9 +314,9 @@ document.getElementById('days').innerHTML=D.map(d=>`<section id="${d.id}"><h2>${
 const C=[
  {id:'c7',t:'구피 키친 12/28 오전 11시 브런치 예약',s:'3명 · 예약 완료 (확인번호는 디즈니랜드 앱 My Plans에서)'},
  {id:'c1',t:'디즈니랜드 12/28 표 + 파크 예약',s:'공식 사이트 1-Park 표, 성인 1인 $224 · 사자마자 파크 예약까지'},
- {id:'c2',t:'씨월드 12/29 입장권 (어른 2명)',s:'온라인으로 미리 · 월~목 $89부터 · 2세 이하 무료'},
+ {id:'c2',t:'씨월드 입장권 (어른 2장)',s:'구매 완료 · La Jolla Mom 스토어 · 날짜 자유, 2027년 6월 24일까지 · 모바일 티켓 캡처해 두기'},
+ {id:'c9',t:'숙소 주차 SpotHero',s:'예약 완료 · 926 James M Wood Blvd · 12/27 18:45 → 12/30 08:30 · 드나들기 가능'},
  {id:'c8',t:'조슈아 트리 입장권 (차 1대 $30)',s:'입구에서 사도 되고, 온라인으로 사면 캡처해 두기'},
- {id:'c5',t:'딘타이펑 12/28 당일 앱 대기 등록',s:'오후 5시쯤, 저녁 먹으러 나가기 1시간 전에'},
  {id:'c6',t:'아이 귀마개 챙기기',s:'12/28 밤 불꽃놀이용'}
 ];
 let saved={};try{saved=JSON.parse(localStorage.getItem('la-trip-checks')||'{}')}catch(e){}
