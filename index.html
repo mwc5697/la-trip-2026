@@ -165,6 +165,7 @@ const P={
  jmw:{label:'926 James M Wood 주차장',q:'926 James M Wood Blvd, Los Angeles, CA 90015'},
  dd:{label:'다운타운 디즈니',q:'Downtown Disney District, Anaheim'},
  monorail:{label:'모노레일 (다운타운 디즈니 역)',q:'Disneyland Monorail Downtown Disney Station, Anaheim'},
+ juntong:{label:'전통설렁탕',q:'JunTong SulLungTang, 869 S Western Ave, Los Angeles, CA 90005',id:'ChIJGcFVcIa4woARBF-mEDfh4Go'},
  kingsley:{label:'535 S Kingsley Dr',q:'535 S Kingsley Dr, Los Angeles, CA 90020'},
  brighton:{label:'Brighton 공영 주차장',q:'Brighton Public Parking, Brighton Way, Beverly Hills, CA'},
  gucci:{label:'Gucci 로데오 드라이브',q:'Gucci, 347 North Rodeo Drive, Beverly Hills, CA'},
@@ -236,7 +237,8 @@ const D=[
   {t:'6:30',n:'집에서 출발',note:'애리조나 시간 아침 7시 30분 · I-10 서쪽으로 주유 한 번 빼고 계속 달리기 (약 390마일, 운전 5시간 45분~6시간) · 아이 간식, 물, 기저귀는 손 닿는 곳에'},
   {t:'9:00',n:'주유 (쿼츠사이트 또는 블라이스)',note:'15분 · 기저귀도 같이 갈기 · 블라이스는 기름값이 비싼 편이라 애리조나 쿼츠사이트에서 넣는 게 나아요'},
   {t:'9:15',n:'코리아타운으로 직행',note:'약 3시간 30분 · 연휴 끝 일요일이라 Banning·Beaumont와 LA 시내 들어가는 I-10이 막히면 늦어질 수 있어요'},
-  {t:'13:00',n:'코리아타운 도착',note:'535 S Kingsley Dr, Apt 713 · 점심은 코리아타운에서 · 3시 25분에 베벌리힐스로 출발',m:['kingsley']},
+  {t:'13:00',n:'점심 · 전통설렁탕',note:'869 S Western Ave · 코리아타운 도착하자마자 · 매일 오전 8시~오후 10시 · 설렁탕, 갈비탕, 꼬리곰탕 · 예약 없이 바로 가기, 무료 주차장 있음',m:['juntong']},
+  {t:'14:00',n:'535 S Kingsley Dr 도착',note:'Apt 713 · 식당에서 차로 5분쯤 · 3시 25분에 베벌리힐스로 출발',m:['kingsley']},
   {t:'15:25',n:'베벌리힐스로 출발',note:'약 6마일, 일요일 오후 20~25분 · 윌셔 거리로 쭉 서쪽'},
   {t:'15:50',n:'베벌리힐스 도착 · Brighton 공영 주차장',note:'Brighton Way · 주차하고 유모차 꺼내기',m:['brighton']},
   {t:'16:00',n:'Gucci 도착 (걸어서)',note:'347 N Rodeo Dr · 주차장에서 로데오 드라이브로 걸어서 5분 안팎',m:['gucci']},
@@ -312,7 +314,7 @@ const schSvg=c=>{let g=`<svg class="sch" viewBox="${c.vb}" role="img" aria-label
  c.stops.forEach((s,i)=>{g+=`<circle cx="${s[0]}" cy="${s[1]}" r="9" fill="${pc(i===0?0:i-0.5)}" stroke="var(--card)" stroke-width="2"/><text class="num" x="${s[0]}" y="${s[1]+4}" text-anchor="middle">${i+1}</text>`});
  return g+`</svg><ol class="leg">${c.stops.map((s,i)=>`<li>${esc(s[2])}</li>`).join('')}</ol>`};
 const walkBlock=d=>d.walk?`<div class="walk"><h3>공원 안 동선 지도</h3>${d.sch?schSvg(d.sch):''}<div class="routes">${d.walk.map((w,k)=>`<a class="map" href="${esc(wdir(w.pts))}" target="_blank" rel="noopener" style="border-color:${WC[k]};border-width:2px">${pin}${esc(w.label)}</a>`).join('')}</div><p class="note">${d.sch?'위 그림은 위치 관계만 보여주는 약식 지도예요. ':''}버튼을 누르면 구글 지도 도보 경로로 열려요. 공원 안 길은 실제와 조금 다를 수 있어요.</p></div>`:'';
-const KIDS={farmerboys:'y',shields:'y',pueblo:'y',lazydog:'y',redrose:'y',plazainn:'y',naples:'y',blacktap:'y',jazz:'y',gotts:'y',daisy:'s',dtf:'s',farmers:'s',gcm:'s',philippe:'s'};
+const KIDS={juntong:'s',farmerboys:'y',shields:'y',pueblo:'y',lazydog:'y',redrose:'y',plazainn:'y',naples:'y',blacktap:'y',jazz:'y',gotts:'y',daisy:'s',dtf:'s',farmers:'s',gcm:'s',philippe:'s'};
 for(const k in KIDS)P[k].k=KIDS[k];
 document.getElementById('hotelmap').innerHTML=link(P.hotel);
 document.getElementById('days').innerHTML=D.map(d=>`<section id="${d.id}"><h2>${esc(d.title)}</h2><p class="dsub">${esc(d.sub)}</p>${walkBlock(d)}${d.stops.map(s=>`<div class="stop"><div class="t">${esc(s.t)}</div><div><div class="n">${esc(s.n)}</div>${s.note?`<div class="note">${esc(s.note)}</div>`:''}${s.m?`<div class="opts">${s.m.map((k,i)=>link(P[k],s.pick&&i===0)).join('')}</div>`:''}</div></div>`).join('')}</section>`).join('');
