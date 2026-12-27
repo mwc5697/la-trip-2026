@@ -67,6 +67,15 @@ h2{font:400 clamp(26px,5vw,34px)/1.1 "Jua",sans-serif;margin:0 0 4px;color:var(-
 .routes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 ul.tips{margin:8px 0 0;padding-left:1.1em}
 ul.tips li{margin:6px 0}
+.walk{margin:2px 0 14px;padding:14px;border-radius:16px;background:var(--coralbg)}
+.walk h3{margin:0 0 8px;font:400 21px/1.2 "Jua",sans-serif;color:var(--sea)}
+.sch{display:block;width:100%;height:auto;border-radius:12px;background:light-dark(#eef6fb,#10283a)}
+.sch text{font:600 11px "Noto Sans KR",sans-serif;fill:var(--ink)}
+.sch .zt{font-weight:500;fill:var(--soft)}
+.sch .num{font:700 11px "Noto Sans KR",sans-serif;fill:#fff}
+ol.leg{margin:10px 0 0;padding-left:1.5em;font-size:14px;columns:2;column-gap:18px}
+ol.leg li{break-inside:avoid;margin:2px 0}
+@media(max-width:420px){ol.leg{columns:1}}
 footer{padding:22px 0 36px;color:var(--soft);font-size:13px}
 @media(max-width:600px){.stop{grid-template-columns:3.9em minmax(0,1fr);gap:2px 10px}.t{font-size:17px}}
 @media(prefers-reduced-motion:no-preference){.sunorb{animation:rise 3s ease-out both}@keyframes rise{from{transform:translateY(24px)}to{transform:none}}}
@@ -99,7 +108,7 @@ footer{padding:22px 0 36px;color:var(--soft);font-size:13px}
 </header>
 
 <nav aria-label="날짜 바로가기"><div class="wrap">
-  <a href="#map">전체 지도</a><a href="#day1">27일 일 · 도착</a><a href="#day2">28일 월 · 디즈니랜드</a><a href="#day3">29일 화 · 씨월드 샌디에이고</a><a href="#day4">30일 수 · 조슈아 트리·귀가</a><a href="#todo">예약 체크</a>
+  <a href="#map">전체 지도</a><a href="#day1">27일 일 · 코리아타운·로데오</a><a href="#day2">28일 월 · 디즈니랜드</a><a href="#day3">29일 화 · 씨월드 샌디에이고</a><a href="#day4">30일 수 · 조슈아 트리·귀가</a><a href="#todo">예약 체크</a>
 </div></nav>
 
 <main class="wrap">
@@ -150,6 +159,12 @@ const P={
  lalive:{label:'L.A. LIVE',q:'L.A. LIVE, 800 W Olympic Blvd, Los Angeles'},
  lazydog:{label:'Lazy Dog',q:'Lazy Dog Restaurant & Bar, 800 W Olympic Blvd, Los Angeles',id:'ChIJbdPsJH7HwoAREYhFZQvsQC0'},
  solagave:{label:'Sol Agave',q:'Sol Agave LA LIVE, 800 W Olympic Blvd, Los Angeles',id:'ChIJ-7gl0h3HwoARk2xsigncEmA'},
+ farmerboys:{label:'Farmer Boys',q:'Farmer Boys, 81959 CA-111, Indio, CA',id:'ChIJ8_PIOyn42oARWs_NhmUToCY'},
+ shields:{label:'The Cafe at Shields',q:'The Cafe at Shields, 80225 CA-111, Indio, CA',id:'ChIJR57W3FH42oARB61k4Bce-iA'},
+ pueblo:{label:'Pueblo Viejo Grill',q:'Pueblo Viejo Grill, 81931 CA-111, Indio, CA',id:'ChIJsVE1KSn42oARLBACDoQL4qw'},
+ kingsley:{label:'535 S Kingsley Dr',q:'535 S Kingsley Dr, Los Angeles, CA 90020'},
+ brighton:{label:'Brighton 공영 주차장',q:'Brighton Public Parking, Brighton Way, Beverly Hills, CA'},
+ gucci:{label:'Gucci 로데오 드라이브',q:'Gucci, 347 North Rodeo Drive, Beverly Hills, CA'},
  bulgogi:{label:'Bulgogi Hut (코리아타운)',q:'Bulgogi Hut, 3600 Wilshire Blvd, Los Angeles',id:'ChIJmZeKDIO4woARTwlE3Z86m7I'},
  disney:{label:'디즈니랜드 파크',q:'Disneyland Park, Anaheim'},
  peterpan:{label:'피터팬',q:"Peter Pan's Flight, Disneyland Park, Anaheim"},
@@ -211,9 +226,17 @@ const P={
  birria:{label:'Quesa Birria Tacos',q:'Quesa Birria Tacos, 1847 E Hobsonway, Blythe, CA',id:'ChIJPXYlewA50YARcip5LVfUreg'}
 };
 const D=[
- {id:'day1',title:'12월 27일 (일) · 도착',sub:'긴 운전 끝, 숙소 근처에서 가볍게',stops:[
-  {t:'19:00',n:'숙소 도착 & 체크인',note:'발레파킹 이용',m:['hotel']},
-  {t:'19:30',n:'저녁',note:'둘 다 숙소에서 걸어서 2분. Lazy Dog은 자정까지, Sol Agave는 일요일 밤 10시까지. 한식이 당기면 코리아타운(차로 15분)',m:['lazydog','solagave','bulgogi'],pick:1},
+ {id:'day1',title:'12월 27일 (일) · 코리아타운 & 베벌리힐스',sub:'3시 20분 코리아타운, 3시 50분 베벌리힐스 · 시간은 모두 캘리포니아 시간 (애리조나보다 1시간 늦음)',stops:[
+  {t:'7:30',n:'집에서 출발',note:'애리조나 시간 아침 8시 30분 · I-10 서쪽으로 운전만 약 6시간, 쉬는 시간 넣어 7시간 반 · 아이 간식, 물, 기저귀 넉넉히'},
+  {t:'10:15',n:'블라이스에서 잠깐 쉬기',note:'주유 · 화장실 · 기저귀 갈기 (15분)'},
+  {t:'12:00',n:'점심 (인디오)',note:'1지망 Farmer Boys(빠르게, 드라이브스루도 됨) · 2지망 Cafe at Shields(데이트 셰이크, 일요일 오후 2시 마감) · 3지망 Pueblo Viejo(멕시칸, 11시 오픈) · 세 곳 모두 CA-111, I-10에서 5~10분 · 먹고 나면 아이가 차에서 낮잠',m:['farmerboys','shields','pueblo'],pick:1},
+  {t:'12:45',n:'코리아타운으로 출발',note:'약 2시간 · 연휴 끝 일요일이라 LA 들어가는 길이 막힐 수 있어서 30분 여유를 뒀어요'},
+  {t:'15:20',n:'코리아타운 도착',note:'535 S Kingsley Dr, Apt 713 · 3시 50분까지 베벌리힐스로 가야 하니 짧게 · 늦어질 것 같으면 미리 연락하기',m:['kingsley']},
+  {t:'15:25',n:'베벌리힐스로 출발',note:'약 6마일, 일요일 오후 20~25분 · 윌셔 거리로 쭉 서쪽'},
+  {t:'15:50',n:'베벌리힐스 도착 · Brighton 공영 주차장',note:'Brighton Way · 주차하고 유모차 꺼내기',m:['brighton']},
+  {t:'16:00',n:'Gucci 도착 (걸어서)',note:'347 N Rodeo Dr · 주차장에서 로데오 드라이브로 걸어서 5분 안팎',m:['gucci']},
+  {t:'19:00',n:'숙소 도착 & 체크인',note:'베벌리힐스에서 차로 약 30~40분 · 발레파킹 이용',m:['hotel']},
+  {t:'19:30',n:'저녁',note:'둘 다 숙소에서 걸어서 2분. Lazy Dog은 자정까지, Sol Agave는 일요일 밤 10시까지. 한식이 당기면 코리아타운(숙소에서 차로 15분)',m:['lazydog','solagave','bulgogi'],pick:1},
   {t:'20:30',n:'L.A. LIVE 트리 & 아이스링크 산책',note:'저녁 먹고 숙소 들어가는 길에 잠깐',m:['lalive']}]},
  {id:'day2',title:'12월 28일 (월) · 디즈니랜드 파크',sub:'구피 키친 캐릭터 브런치 + 불꽃놀이 · 아이 키(90cm)로 탈 수 있는 기구 위주',stops:[
   {t:'8:15',n:'숙소 조식 (가볍게)',note:'11시 브런치가 있으니 조금만 · 잠옷과 아이 귀마개 챙기기'},
@@ -233,7 +256,16 @@ const D=[
   {t:'20:00',n:'곰돌이 푸 또는 정글 크루즈',note:'시간 되는 대로 하나 · 불 켜진 밤 정글 크루즈',m:['pooh','jungle']},
   {t:'20:30',n:'메인 스트리트에 자리 잡기',note:'성이 잘 보이는 곳 · 아이 귀마개 끼우기',m:['mainst']},
   {t:'21:30',n:'불꽃놀이 Believe…In Holiday Magic',note:'메인 스트리트에 인공 눈도 내려요',m:['mainst']},
-  {t:'21:50',n:'퇴장 → 숙소로',note:'잠옷 입혀서 차에서 바로 재우기 · 10시 45분쯤 숙소 도착'}]},
+  {t:'21:50',n:'퇴장 → 숙소로',note:'잠옷 입혀서 차에서 바로 재우기 · 10시 45분쯤 숙소 도착'}],
+  walk:[
+   {label:'① 오전: 입장 → 회전목마 → 찻잔 → 구피 키친',pts:['Disneyland Park Main Entrance, Anaheim',"King Arthur Carrousel, Disneyland Park","Mad Tea Party, Disneyland Park","Goofy's Kitchen, Disneyland Hotel, Anaheim"]},
+   {label:'② 낮: 구피 키친 → 툰타운 → 메인 스트리트',pts:["Goofy's Kitchen, Disneyland Hotel, Anaheim","Mickey's Toontown, Disneyland Park","Main Street U.S.A., Disneyland Park"]},
+   {label:'③ 오후: small world → 블루이 → 피터팬 → 다운타운 디즈니',pts:["Main Street U.S.A., Disneyland Park","it's a small world, Disneyland Park","Fantasyland Theatre, Disneyland Park","Peter Pan's Flight, Disneyland Park","Din Tai Fung, 1547 Disneyland Dr, Anaheim"]},
+   {label:'④ 밤: 오토피아 → 곰돌이 푸 → 불꽃놀이',pts:["Din Tai Fung, 1547 Disneyland Dr, Anaheim","Autopia, Disneyland Park","The Many Adventures of Winnie the Pooh, Disneyland Park","Main Street U.S.A., Disneyland Park"]}],
+  sch:{vb:'0 0 360 300',
+   zones:[{x:122,y:8,w:96,h:40,t:'툰타운'},{x:106,y:56,w:150,h:66,t:'판타지랜드'},{x:236,y:110,w:110,h:70,t:'투모로랜드'},{x:14,y:70,w:86,h:56,t:'크리터 컨트리'},{x:40,y:132,w:84,h:52,t:'어드벤처랜드'},{x:148,y:150,w:56,h:96,t:'메인 스트리트'},{x:8,y:252,w:140,h:40,t:'호텔 · 다운타운 디즈니'}],
+   castle:[176,132],phase:[[0,3],[3,5],[5,9],[9,12]],
+   stops:[[176,268,'입장'],[160,100,'회전목마'],[206,104,'찻잔'],[30,272,'구피 키친'],[170,28,'툰타운'],[176,205,'메인 스트리트'],[226,66,'small world'],[244,90,'블루이 쇼'],[132,92,'피터팬·덤보'],[110,274,'다운타운 디즈니'],[290,130,'오토피아'],[50,92,'곰돌이 푸'],[176,190,'불꽃놀이 자리']]}},
  {id:'day3',title:'12월 29일 (화) · 씨월드 샌디에이고',sub:'아기상어 · 돌고래 · 범고래 · 크리스마스 돌고래 쇼까지 하루에 다 보기 · 2세 이하 무료',stops:[
   {t:'8:00',n:'숙소 조식',note:'디즈니 다음 날이라 피곤해도 쇼 시간 때문에 조금 일찍 · 갈아입을 옷, 겉옷 챙기기'},
   {t:'8:30',n:'씨월드로 출발',note:'I-5 남쪽으로 약 2시간 30분 · 아이는 차에서 한숨 더 자요',m:['seaworld']},
@@ -247,7 +279,10 @@ const D=[
   {t:'16:30',n:'크리스마스 퍼레이드 · 트리 점등식',note:'범고래 쇼 끝나고 가능하면 · 7시에 퍼레이드 한 번 더',m:['seaworld']},
   {t:'17:00',n:'🎄 크리스마스 돌고래 쇼 (Dolphin Island Christmas)',note:'크리스마스 시즌에만 하는 올해 새 쇼 · 하와이·태평양 섬 음악 · 아기 돌고래 솔스티스',m:['dolphin']},
   {t:'17:45',n:'LA로 출발',note:'저녁은 오는 길에 · 아이는 잠옷 입혀서 차에서 재우기'},
-  {t:'20:15',n:'숙소 도착',m:['hotel']}]},
+  {t:'20:15',n:'숙소 도착',m:['hotel']}],
+  walk:[
+   {label:'① 오전: 입구 → Rescue Jr. → 펭귄관 → 상어 터널',pts:['SeaWorld San Diego Main Entrance','Rescue Jr., SeaWorld San Diego','Penguin Encounter, SeaWorld San Diego','Shark Encounter, SeaWorld San Diego']},
+   {label:'② 오후: 돌고래 쇼 → Rescue Jr. → 범고래 쇼 → 크리스마스 돌고래 쇼',pts:['Dolphin Stadium, SeaWorld San Diego','Rescue Jr., SeaWorld San Diego','Orca Encounter, SeaWorld San Diego','Dolphin Stadium, SeaWorld San Diego']}]},
  {id:'day4',title:'12월 30일 (수) · 조슈아 트리 & 귀가',sub:'집에 가는 길에 사막 국립공원 · 차로 둘러보고 짧게 내려서 보기',stops:[
   {t:'7:30',n:'조식 → 체크아웃',note:'8시에 짐 싣고 출발 · 아이 겉옷, 모자, 물, 간식 넉넉히'},
   {t:'8:00',n:'조슈아 트리로 출발',note:'약 2시간 45분 · I-10 → CA-62 · 아이는 차에서 쉬어요'},
@@ -260,10 +295,20 @@ const D=[
   {t:'15:30',n:'저녁 (블라이스)',note:'캘리포니아 시간 기준 · Steaks n Cakes는 저녁 7시 마감',m:['garcias','steaks','birria'],pick:1},
   {t:'19:30',n:'집 도착',note:'애리조나 시간 기준'}]}
 ];
-const KIDS={lazydog:'y',redrose:'y',plazainn:'y',naples:'y',blacktap:'y',jazz:'y',gotts:'y',daisy:'s',dtf:'s',farmers:'s',gcm:'s',philippe:'s'};
+const WC=['#ff5a3c','#d99a00','#1f7ab8','#7b4bd1'];
+const wdir=pts=>'https://www.google.com/maps/dir/?api=1&travelmode=walking&origin='+encodeURIComponent(pts[0])+'&destination='+encodeURIComponent(pts[pts.length-1])+(pts.length>2?'&waypoints='+encodeURIComponent(pts.slice(1,-1).join('|')):'');
+const schSvg=c=>{let g=`<svg class="sch" viewBox="${c.vb}" role="img" aria-label="공원 안 동선 약식 지도">`;
+ c.zones.forEach(z=>{g+=`<rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="10" fill="var(--card)" stroke="var(--line)"/><text class="zt" x="${z.x+6}" y="${z.y+z.h-6}">${esc(z.t)}</text>`});
+ if(c.castle){const[x,y]=c.castle;g+=`<path d="M${x-12} ${y+8} v-12 h5 v-6 h4 v6 h6 v-6 h4 v6 h5 v12z" fill="var(--sea)" opacity=".5"/>`}
+ const pc=i=>{const k=c.phase.findIndex(([a,b])=>i>=a&&i<=b);return WC[Math.max(0,k)]};
+ c.phase.forEach(([a,b],k)=>{g+=`<path d="M${c.stops.slice(a,b+1).map(s=>s[0]+' '+s[1]).join(' L')}" fill="none" stroke="${WC[k]}" stroke-width="3" stroke-dasharray="6 4" stroke-linejoin="round"/>`});
+ c.stops.forEach((s,i)=>{g+=`<circle cx="${s[0]}" cy="${s[1]}" r="9" fill="${pc(i===0?0:i-0.5)}" stroke="var(--card)" stroke-width="2"/><text class="num" x="${s[0]}" y="${s[1]+4}" text-anchor="middle">${i+1}</text>`});
+ return g+`</svg><ol class="leg">${c.stops.map((s,i)=>`<li>${esc(s[2])}</li>`).join('')}</ol>`};
+const walkBlock=d=>d.walk?`<div class="walk"><h3>공원 안 동선 지도</h3>${d.sch?schSvg(d.sch):''}<div class="routes">${d.walk.map((w,k)=>`<a class="map" href="${esc(wdir(w.pts))}" target="_blank" rel="noopener" style="border-color:${WC[k]};border-width:2px">${pin}${esc(w.label)}</a>`).join('')}</div><p class="note">${d.sch?'위 그림은 위치 관계만 보여주는 약식 지도예요. ':''}버튼을 누르면 구글 지도 도보 경로로 열려요. 공원 안 길은 실제와 조금 다를 수 있어요.</p></div>`:'';
+const KIDS={farmerboys:'y',shields:'y',pueblo:'y',lazydog:'y',redrose:'y',plazainn:'y',naples:'y',blacktap:'y',jazz:'y',gotts:'y',daisy:'s',dtf:'s',farmers:'s',gcm:'s',philippe:'s'};
 for(const k in KIDS)P[k].k=KIDS[k];
 document.getElementById('hotelmap').innerHTML=link(P.hotel);
-document.getElementById('days').innerHTML=D.map(d=>`<section id="${d.id}"><h2>${esc(d.title)}</h2><p class="dsub">${esc(d.sub)}</p>${d.stops.map(s=>`<div class="stop"><div class="t">${esc(s.t)}</div><div><div class="n">${esc(s.n)}</div>${s.note?`<div class="note">${esc(s.note)}</div>`:''}${s.m?`<div class="opts">${s.m.map((k,i)=>link(P[k],s.pick&&i===0)).join('')}</div>`:''}</div></div>`).join('')}</section>`).join('');
+document.getElementById('days').innerHTML=D.map(d=>`<section id="${d.id}"><h2>${esc(d.title)}</h2><p class="dsub">${esc(d.sub)}</p>${walkBlock(d)}${d.stops.map(s=>`<div class="stop"><div class="t">${esc(s.t)}</div><div><div class="n">${esc(s.n)}</div>${s.note?`<div class="note">${esc(s.note)}</div>`:''}${s.m?`<div class="opts">${s.m.map((k,i)=>link(P[k],s.pick&&i===0)).join('')}</div>`:''}</div></div>`).join('')}</section>`).join('');
 const C=[
  {id:'c7',t:'구피 키친 12/28 오전 11시 브런치 예약',s:'3명 · 예약 완료 (확인번호는 디즈니랜드 앱 My Plans에서)'},
  {id:'c1',t:'디즈니랜드 12/28 표 + 파크 예약',s:'공식 사이트 1-Park 표, 성인 1인 $224 · 사자마자 파크 예약까지'},
